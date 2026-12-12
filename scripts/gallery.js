@@ -24,7 +24,8 @@ function imageUrl(source, postUrl, siteUrl) {
   return url.href;
 }
 
-hexo.extend.generator.register('gallery', function ({ posts }) {
+hexo.locals.set('galleryPhotos', () => {
+  const posts = hexo.locals.get('posts');
   const siteUrl = new URL(hexo.config.url);
   const urlFor = hexo.extend.helper.get('url_for');
   const photos = new Map();
@@ -69,9 +70,15 @@ hexo.extend.generator.register('gallery', function ({ posts }) {
     }
   }
 
-  return {
-    path: 'gallery/index.html',
-    layout: 'page',
-    data: { title: 'Gallery', type: 'gallery', galleryPhotos: Array.from(photos.values()) }
-  };
+  return Array.from(photos.values());
 });
+
+hexo.locals.set('galleryPreview', () => (
+  hexo.locals.get('galleryPhotos').filter(photo => photo.thumbnail).slice(0, 4)
+));
+
+hexo.extend.generator.register('gallery', ({ galleryPhotos }) => ({
+  path: 'gallery/index.html',
+  layout: 'page',
+  data: { title: 'Gallery', type: 'gallery', galleryPhotos }
+}));

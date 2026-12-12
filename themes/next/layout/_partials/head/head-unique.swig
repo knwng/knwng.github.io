@@ -2,7 +2,7 @@
 
 {{ canonical() }}
 
-{% if page.type === 'gallery' -%}
+{% if page.type === 'gallery' or (is_home_first_page() and site.galleryPreview.length) -%}
 <link rel="stylesheet" href="{{ url_for('gallery/gallery.css') }}">
 
 {% endif -%}

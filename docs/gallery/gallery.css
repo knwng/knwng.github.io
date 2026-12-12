@@ -40,3 +40,36 @@
 .photo-gallery-empty {
   text-align: center;
 }
+
+.gallery-preview {
+  margin-bottom: 2.25rem;
+}
+
+.gallery-preview-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  margin-bottom: .875rem;
+}
+
+.gallery-preview-header h2 {
+  margin: 0;
+  font-size: 1.25em;
+}
+
+.gallery-preview-header a {
+  font-size: .875em;
+}
+
+.gallery-preview .photo-gallery {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+@media (max-width: 540px) {
+  .gallery-preview .photo-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
