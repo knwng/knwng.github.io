@@ -3,6 +3,8 @@
 ## Gallery
 
 - Put standalone photos in `source/gallery/photos/`. Subfolders are supported. Use JPEG, PNG, WebP, AVIF, or GIF.
+- For faster browsing, put smaller copies under `source/gallery/thumbnails/` with the same filenames and subfolder paths as their photos. The grid uses these copies and links to the larger images.
+- Keep camera originals in `data_to_be_uploaded/` for local use and put web exports under `source/gallery/` for publishing.
 - Images shown in published blog posts are added during the build. Use Markdown image syntax, Hexo's `asset_img` tag, an HTML `<img src="…">` tag, or NexT's `photos` front matter. Add descriptive alt text when inserting an image.
 - Set `gallery: false` in a post's front matter to omit its images. For a single HTML image, set `data-gallery="false"` on the `<img>` tag.
 

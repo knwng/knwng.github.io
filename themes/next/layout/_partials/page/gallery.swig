@@ -3,7 +3,7 @@
     {%- for photo in page.galleryPhotos %}
       <figure>
         <a class="photo-gallery-image" href="{{ photo.src | escape }}">
-          <img src="{{ photo.src | escape }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
+          <img src="{{ (photo.thumbnail or photo.src) | escape }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
         </a>
         {%- if photo.article %}
           <figcaption>

@@ -6,6 +6,7 @@ const { basename, extname } = require('node:path');
 const { parseDocument, DomUtils } = require('htmlparser2');
 
 const photoDirectory = 'gallery/photos/';
+const thumbnailDirectory = 'gallery/thumbnails/';
 const photoExtension = /\.(?:avif|gif|jpe?g|png|webp)$/i;
 
 function imageUrl(source, postUrl, siteUrl) {
@@ -50,14 +51,22 @@ hexo.extend.generator.register('gallery', function ({ posts }) {
     }
   }
 
-  for (const { path } of hexo.model('Asset').sort('path').toArray()) {
+  const assetPaths = new Set(hexo.model('Asset').sort('path').map(asset => asset.path));
+  for (const path of assetPaths) {
     if (!path.startsWith(photoDirectory) || !photoExtension.test(path)) continue;
 
-    const src = hexo.config.root + path.split('/').map(encodeURIComponent).join('/');
-    if (photos.has(src)) continue;
+    const relativePath = path.slice(photoDirectory.length);
+    const encodedPath = relativePath.split('/').map(encodeURIComponent).join('/');
+    const src = hexo.config.root + photoDirectory + encodedPath;
 
-    const alt = basename(path, extname(path)).replace(/[-_]+/g, ' ').trim() || 'Photo';
-    photos.set(src, { src, alt });
+    if (!photos.has(src)) {
+      const alt = basename(path, extname(path)).replace(/[-_]+/g, ' ').trim() || 'Photo';
+      photos.set(src, { src, alt });
+    }
+
+    if (assetPaths.has(thumbnailDirectory + relativePath)) {
+      photos.get(src).thumbnail = hexo.config.root + thumbnailDirectory + encodedPath;
+    }
   }
 
   return {
