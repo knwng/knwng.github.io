@@ -1,0 +1,13 @@
+tags:
+  macro:
+    label: 微距
+    paths:
+      - underwater-macro/
+  diving:
+    label: diving
+    paths:
+      - underwater-macro/
+  ocean:
+    label: ocean
+    paths:
+      - underwater-macro/

@@ -1,4 +1,11 @@
 {%- import '_macro/gallery.swig' as gallery %}
+{%- if page.galleryTags.length %}
+  <nav class="gallery-tags" aria-label="Gallery tags">
+    {%- for tag in page.galleryTags %}
+      <a href="{{ url_for(tag.path) }}"{% if tag.path === page.activeGalleryTag %} aria-current="page"{% endif %}>{{ tag.label | escape }}</a>
+    {%- endfor %}
+  </nav>
+{%- endif %}
 {%- if page.galleryPhotos.length %}
   {{- gallery.grid(page.galleryPhotos, true) }}
 {%- else %}

@@ -65,8 +65,10 @@ hexo.locals.set('galleryPhotos', () => {
       photos.set(src, { src, alt });
     }
 
+    const photo = photos.get(src);
+    photo.galleryPath = relativePath;
     if (assetPaths.has(thumbnailDirectory + relativePath)) {
-      photos.get(src).thumbnail = hexo.config.root + thumbnailDirectory + encodedPath;
+      photo.thumbnail = hexo.config.root + thumbnailDirectory + encodedPath;
     }
   }
 
@@ -77,8 +79,34 @@ hexo.locals.set('galleryPreview', () => (
   hexo.locals.get('galleryPhotos').filter(photo => photo.thumbnail).slice(0, 4)
 ));
 
-hexo.extend.generator.register('gallery', ({ galleryPhotos }) => ({
-  path: 'gallery/index.html',
-  layout: 'page',
-  data: { title: 'Gallery', type: 'gallery', galleryPhotos }
-}));
+hexo.extend.generator.register('gallery', ({ galleryPhotos, data }) => {
+  const allPhotos = { path: 'gallery/', label: 'All photos', photos: galleryPhotos };
+  const tags = [];
+
+  for (const [slug, { label, paths }] of Object.entries(data.gallery?.tags || {})) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+      throw new Error(`Invalid gallery tag slug: ${slug}`);
+    }
+
+    const photos = galleryPhotos.filter(photo => paths.some(path => (
+      photo.src === path || photo.galleryPath === path ||
+      (path.endsWith('/') && photo.galleryPath?.startsWith(path))
+    )));
+    if (photos.length) tags.push({ path: `gallery/tags/${slug}/`, label, photos });
+  }
+
+  const pages = [allPhotos, ...tags];
+  const galleryTags = tags.length ? pages.map(({ path, label }) => ({ path, label })) : [];
+
+  return pages.map(({ path, label, photos }) => ({
+    path: `${path}index.html`,
+    layout: 'page',
+    data: {
+      title: path === allPhotos.path ? 'Gallery' : `Gallery · ${label}`,
+      type: 'gallery',
+      galleryPhotos: photos,
+      galleryTags,
+      activeGalleryTag: path
+    }
+  }));
+});
