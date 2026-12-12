@@ -1,0 +1,42 @@
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  gap: 1.25rem;
+}
+
+.photo-gallery figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.photo-gallery .photo-gallery-image {
+  display: block;
+  border: 0;
+  border-radius: 4px;
+  background: var(--card-bg-color);
+}
+
+.photo-gallery .photo-gallery-image:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.photo-gallery .photo-gallery-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin: 0;
+  border-radius: inherit;
+}
+
+.photo-gallery figcaption {
+  margin-top: .5rem;
+  font-size: .85em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.photo-gallery-empty {
+  text-align: center;
+}

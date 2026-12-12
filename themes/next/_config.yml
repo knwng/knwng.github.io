@@ -119,6 +119,7 @@ darkmode: true
 menu:
   Home: / || home
   About: /about/ || user
+  Gallery: /gallery/ || camera
   #tags: /tags/ || tags
   Categories: /categories/ || th
   Archives: /archives/ || archive

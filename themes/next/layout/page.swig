@@ -57,6 +57,8 @@
           <div class="event-list">
           </div>
           {% include '_scripts/pages/schedule.swig' %}
+        {% elif page.type === 'gallery' %}
+          {% include '_partials/page/gallery.swig' %}
         {% else %}
           {{ page.content }}
         {%- endif %}
