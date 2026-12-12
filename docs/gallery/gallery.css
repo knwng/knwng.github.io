@@ -11,6 +11,7 @@
 
 .photo-gallery .photo-gallery-image {
   display: block;
+  position: relative;
   border: 0;
   border-radius: 4px;
   background: var(--card-bg-color);
@@ -28,6 +29,21 @@
   object-fit: cover;
   margin: 0;
   border-radius: inherit;
+}
+
+.photo-gallery-pin {
+  position: absolute;
+  inset-block-start: .5rem;
+  inset-inline-end: .5rem;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--content-bg-color);
+  color: var(--text-color);
+  font-size: .875rem;
+  line-height: 1;
 }
 
 .photo-gallery figcaption {

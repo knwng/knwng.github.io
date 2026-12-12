@@ -72,7 +72,25 @@ hexo.locals.set('galleryPhotos', () => {
     }
   }
 
-  return Array.from(photos.values());
+  const photoList = Array.from(photos.values());
+  const pinnedPaths = hexo.locals.get('data').gallery?.pinned ?? [];
+  if (!Array.isArray(pinnedPaths)) {
+    throw new Error('Gallery pinned photos must be a list in source/_data/gallery.yml');
+  }
+
+  const pinnedPhotos = new Set();
+  for (const path of pinnedPaths) {
+    const photo = photoList.find(photo => photo.galleryPath === path || photo.src === path);
+    if (!photo) {
+      hexo.log.warn(`Pinned gallery photo not found: ${path}`);
+      continue;
+    }
+
+    photo.pinned = true;
+    pinnedPhotos.add(photo);
+  }
+
+  return [...pinnedPhotos, ...photoList.filter(photo => !photo.pinned)];
 });
 
 hexo.locals.set('galleryPreview', () => (
