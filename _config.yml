@@ -3,17 +3,17 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: Kyle's Personal Website
+title: Kyle 的个人网站
 subtitle: ''
 description: ''
 keywords:
 author: Kyle Wang
-language: en
+language: zh-CN
 timezone: 'America/Los_Angeles'
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: http://骞.wang
+url: https://xn--jh6a.wang
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
@@ -30,6 +30,7 @@ category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
+  - reading/**/*.html
 
 # Writing
 new_post_name: :title.md # File name of new posts

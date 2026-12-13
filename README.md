@@ -1,5 +1,16 @@
 # knwng.github.io
 
+## Bilingual posts
+
+The site opens in Simplified Chinese at `/`. The English edition is at `/en/`, with matching post, archive, and tag paths.
+
+1. Write new posts in Chinese under `source/_posts/`, using a stable filename for the URL.
+2. Add the English title as `translation_title` in the post's front matter. Save the English Markdown body under `source/_translations/` with the same filename, including its `<!-- more -->` marker.
+3. For an English original, set `original_lang: en` and use the same fields and folder for the Chinese title and body.
+4. Keep tags in English in the original post's front matter. Both editions share the post date, tags, categories, and asset folder.
+
+Run `npm run build` to generate both editions under `docs/`. Use `npm run server` to preview both locally. Commit the source and generated files together for GitHub Pages.
+
 ## Gallery
 
 - Put standalone photos in `source/gallery/photos/`. Subfolders are supported. Use JPEG, PNG, WebP, AVIF, or GIF.
@@ -19,7 +30,7 @@ pinned:
   - underwater-macro/PB210038.webp
 ```
 
-Run `TZ=Asia/Shanghai npm run build` to regenerate `docs/` with the same post URLs as the published site. Commit the source photos or post changes together with the generated files under `docs/` for GitHub Pages.
+Commit source photo changes together with the generated files under `docs/`.
 
 ### Upload originals to Cloudflare R2
 
@@ -36,3 +47,5 @@ python3 -m venv .venv
 ```
 
 This uploads the original bytes under `gallery/underwater-macro/`. The script checks each object's size and MD5 after upload. It skips previously uploaded files that match and reports conflicts for existing keys whose contents differ. Use `--dry-run` to list the destination keys before uploading.
+
+After uploading an album, add its directory name and public R2 directory URL to `r2_originals` in `source/_data/gallery.yml`. Include the trailing slash. For a WebP gallery photo, the matching R2 object is a `.jpg` with the same basename and subfolder. The gallery and homepage link to the original in R2 and load thumbnails from GitHub Pages.

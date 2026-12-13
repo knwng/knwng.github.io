@@ -26,15 +26,17 @@ function imageUrl(source, postUrl, siteUrl) {
 }
 
 function assetUrl(path) {
-  return hexo.config.root + path.split('/').map(encodeURIComponent).join('/');
+  return '/' + path.split('/').map(encodeURIComponent).join('/');
 }
 
 function matchesPhoto(photo, path) {
-  return path === photo.galleryPath || path === photo.src || path === photo.original;
+  return path === photo.galleryPath || path === photo.src || path === photo.original || path === photo.localOriginal;
 }
 
 hexo.locals.set('galleryPhotos', () => {
   const posts = hexo.locals.get('posts');
+  const galleryConfig = hexo.locals.get('data').gallery;
+  const r2Originals = new Map(Object.entries(galleryConfig?.r2_originals || {}));
   const siteUrl = new URL(hexo.config.url);
   const urlFor = hexo.extend.helper.get('url_for');
   const photos = new Map();
@@ -67,22 +69,29 @@ hexo.locals.set('galleryPhotos', () => {
 
     const relativePath = path.slice(photoDirectory.length);
     const src = assetUrl(path);
-    const originalPath = originalDirectory + relativePath.replace(/\.webp$/i, '.jpg');
-    const original = assetPaths.has(originalPath) ? assetUrl(originalPath) : undefined;
+    const originalRelativePath = relativePath.replace(/\.webp$/i, '.jpg');
+    const originalPath = originalDirectory + originalRelativePath;
+    const localOriginal = assetPaths.has(originalPath) ? assetUrl(originalPath) : undefined;
+    const [album, ...objectKey] = originalRelativePath.split('/');
+    const r2Base = r2Originals.get(album);
+    const original = r2Base && objectKey.length
+      ? new URL(objectKey.map(encodeURIComponent).join('/'), r2Base).href
+      : localOriginal;
 
-    const blogPhoto = photos.get(src) || photos.get(original);
+    const blogPhoto = photos.get(src) || photos.get(original) || photos.get(localOriginal);
     const alt = blogPhoto?.alt || basename(path, extname(path)).replace(/[-_]+/g, ' ').trim() || 'Photo';
-    const photo = { ...blogPhoto, src, alt, galleryPath: relativePath, original };
+    const photo = { ...blogPhoto, src, alt, galleryPath: relativePath, original, localOriginal };
 
     const thumbnailPath = thumbnailDirectory + relativePath;
     if (assetPaths.has(thumbnailPath)) photo.thumbnail = assetUrl(thumbnailPath);
 
     photos.set(src, photo);
     if (original) photos.delete(original);
+    if (localOriginal && localOriginal !== original) photos.delete(localOriginal);
   }
 
   const photoList = Array.from(photos.values());
-  const pinnedPaths = hexo.locals.get('data').gallery?.pinned ?? [];
+  const pinnedPaths = galleryConfig?.pinned ?? [];
   if (!Array.isArray(pinnedPaths)) {
     throw new Error('Gallery pinned photos must be a list in source/_data/gallery.yml');
   }
@@ -107,7 +116,9 @@ hexo.locals.set('galleryPreview', () => (
 ));
 
 hexo.extend.generator.register('gallery', ({ galleryPhotos, data }) => {
-  const allPhotos = { path: 'gallery/', label: 'All photos', photos: galleryPhotos };
+  const english = hexo.config.language === 'en';
+  const title = english ? 'Gallery' : '摄影';
+  const allPhotos = { path: 'gallery/', label: english ? 'All photos' : '全部照片', photos: galleryPhotos };
   const tags = [];
 
   for (const [slug, { label, paths }] of Object.entries(data.gallery?.tags || {})) {
@@ -129,7 +140,7 @@ hexo.extend.generator.register('gallery', ({ galleryPhotos, data }) => {
     path: `${path}index.html`,
     layout: 'page',
     data: {
-      title: path === allPhotos.path ? 'Gallery' : `Gallery · ${label}`,
+      title: path === allPhotos.path ? title : `${title} · ${label}`,
       type: 'gallery',
       galleryPhotos: photos,
       galleryTags,

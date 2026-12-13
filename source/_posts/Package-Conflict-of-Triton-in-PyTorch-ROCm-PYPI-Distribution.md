@@ -2,6 +2,8 @@
 title: Package Conflict of Triton in PyTorch ROCm PYPI Distribution
 date: 2024-10-14 22:58:39
 tags:
+original_lang: en
+translation_title: "PyTorch 的 ROCm 发行包与 Triton 的安装冲突"
 ---
 
 

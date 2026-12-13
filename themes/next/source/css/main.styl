@@ -45,3 +45,34 @@ for $inject_mixin in hexo-config('injects.mixin')
 // --------------------------------------------------
 for $inject_style in hexo-config('injects.style')
   @import $inject_style;
+
+.site-editions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 7px 10px;
+
+  a {
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 5px 9px;
+
+    &[aria-current='page'] {
+      border-color: currentColor;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.post-body iframe.screenplay-reader {
+  border: 1px solid var(--table-cell-border-color, #ccc);
+  box-sizing: border-box;
+  display: block;
+  height: 78vh;
+  width: 100%;
+}

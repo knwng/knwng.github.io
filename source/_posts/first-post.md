@@ -3,6 +3,8 @@ title: About Me
 date: 2024-04-01 23:08:11
 tags:
 pinned: true
+original_lang: en
+translation_title: "关于我"
 ---
 
 

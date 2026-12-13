@@ -6,6 +6,8 @@ tags:
 categories:
   - tech
 date: 2024-09-29 15:41:26
+original_lang: en
+translation_title: "让 Windows 用起来像 Mac：在 ThinkPad 上使用妙控板和 HHKB"
 ---
 
 

@@ -2,5 +2,5 @@
 
 set -euxo pipefail
 
-hexo clean && hexo g --deploy && hexo server
+npm run server
 

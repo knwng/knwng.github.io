@@ -1,0 +1,116 @@
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  gap: 1.25rem;
+}
+
+.photo-gallery figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.photo-gallery .photo-gallery-image {
+  display: block;
+  position: relative;
+  border: 0;
+  border-radius: 4px;
+  background: var(--card-bg-color);
+}
+
+.photo-gallery .photo-gallery-image:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.photo-gallery .photo-gallery-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin: 0;
+  border-radius: inherit;
+}
+
+.photo-gallery-pin {
+  position: absolute;
+  inset-block-start: .5rem;
+  inset-inline-end: .5rem;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--content-bg-color);
+  color: var(--text-color);
+  font-size: .875rem;
+  line-height: 1;
+}
+
+.photo-gallery figcaption {
+  margin-top: .5rem;
+  font-size: .85em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.photo-gallery-empty {
+  text-align: center;
+}
+
+.gallery-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1.25rem;
+}
+
+.gallery-tags a {
+  padding: .2rem .75rem;
+  border: 1px solid var(--border-color, #ccc);
+  border-radius: 1rem;
+  font-size: .9em;
+  line-height: 1.5;
+}
+
+.gallery-tags a:hover,
+.gallery-tags a[aria-current="page"] {
+  border-color: currentColor;
+}
+
+.gallery-tags a[aria-current="page"] {
+  background: var(--card-bg-color);
+  font-weight: 700;
+}
+
+.gallery-preview {
+  margin-bottom: 2.25rem;
+}
+
+.gallery-preview-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  margin-bottom: .875rem;
+}
+
+.gallery-preview-header h2 {
+  margin: 0;
+  font-size: 1.25em;
+}
+
+.gallery-preview-header a {
+  font-size: .875em;
+}
+
+.gallery-preview .photo-gallery {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+@media (max-width: 540px) {
+  .gallery-preview .photo-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

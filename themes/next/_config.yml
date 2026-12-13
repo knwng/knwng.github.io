@@ -117,12 +117,12 @@ darkmode: true
 # When running the site in a subdirectory (e.g. yoursite.com/blog), remove the leading slash from link value (/archives -> archives).
 # External url should start with http:// or https://
 menu:
-  Home: / || home
-  About: /about/ || user
-  Gallery: /gallery/ || camera
+  home: / || home
+  about: /about/ || user
+  gallery: /gallery/ || camera
   #tags: /tags/ || tags
-  Categories: /categories/ || th
-  Archives: /archives/ || archive
+  categories: /categories/ || th
+  archives: /archives/ || archive
   #schedule: /schedule/ || calendar
   #sitemap: /sitemap.xml || sitemap
   #commonweal: /404/ || heartbeat

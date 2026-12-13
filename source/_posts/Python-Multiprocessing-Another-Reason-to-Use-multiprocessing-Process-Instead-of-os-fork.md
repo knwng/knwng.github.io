@@ -8,6 +8,8 @@ tags:
 categories:
   - tech
 date: 2024-06-06 22:34:44
+original_lang: en
+translation_title: "Python 多进程：用 multiprocessing.Process 代替 os.fork 的另一个理由"
 ---
 
 

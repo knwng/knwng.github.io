@@ -222,7 +222,7 @@
         {{ partial('_partials/post/post-reward.swig') }}
       {%- endif %}
 
-      {%- if theme.creative_commons.license and theme.creative_commons.post %}
+      {%- if theme.creative_commons.license and theme.creative_commons.post and post.creative_commons !== false %}
         {{ partial('_partials/post/post-copyright.swig') }}
       {%- endif %}
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
@@ -20,21 +20,24 @@
     var CONFIG = {"hostname":"xn--jh6a.wang","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"always","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":true,"show_result":true,"style":"default"},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="This article is a translation by ChatGPT4o, check this out if you read Chinese.  TL;DRWhen you spawn processes with multiprocessing.Process and select fork as the start method, there are additional o">
+  <meta name="description" content="这篇文章的英文版由 ChatGPT-4o 翻译。也可以阅读最初发布的中文原文。  简要说明用 multiprocessing.Process 启动子进程并选择 fork 作为启动方式时，Python 会在直接调用 os.fork 之外做一些额外的工作，例如调用其他对象注册的 fork 后回调。直接用 os.fork 不会触发这些回调，在某些情况下就会出错。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Python Multiprocessing: Another Reason to Use multiprocessing.Process Instead of os.fork">
-<meta property="og:url" content="http://骞.wang/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/index.html">
-<meta property="og:site_name" content="Kyle&#39;s Personal Website">
-<meta property="og:description" content="This article is a translation by ChatGPT4o, check this out if you read Chinese.  TL;DRWhen you spawn processes with multiprocessing.Process and select fork as the start method, there are additional o">
-<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Python 多进程：用 multiprocessing.Process 代替 os.fork 的另一个理由">
+<meta property="og:url" content="https://骞.wang/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/index.html">
+<meta property="og:site_name" content="Kyle 的个人网站">
+<meta property="og:description" content="这篇文章的英文版由 ChatGPT-4o 翻译。也可以阅读最初发布的中文原文。  简要说明用 multiprocessing.Process 启动子进程并选择 fork 作为启动方式时，Python 会在直接调用 os.fork 之外做一些额外的工作，例如调用其他对象注册的 fork 后回调。直接用 os.fork 不会触发这些回调，在某些情况下就会出错。">
+<meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2024-06-07T05:34:44.000Z">
-<meta property="article:modified_time" content="2024-10-11T22:43:05.035Z">
+<meta property="article:modified_time" content="2026-12-13T06:58:26.420Z">
 <meta property="article:author" content="Kyle Wang">
 <meta property="article:tag" content="python">
 <meta property="article:tag" content="multi-process">
 <meta name="twitter:card" content="summary">
 
-<link rel="canonical" href="http://骞.wang/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/">
+<link rel="canonical" href="https://骞.wang/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/">
+<link rel="alternate" hreflang="zh-CN" href="https://xn--jh6a.wang/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/">
+<link rel="alternate" hreflang="en" href="https://xn--jh6a.wang/en/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/">
+<link rel="alternate" hreflang="x-default" href="https://xn--jh6a.wang/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/">
 
 
 <script id="page-configurations">
@@ -43,11 +46,11 @@
     sidebar: "",
     isHome : false,
     isPost : true,
-    lang   : 'en'
+    lang   : 'zh-CN'
   };
 </script>
 
-  <title>Python Multiprocessing: Another Reason to Use multiprocessing.Process Instead of os.fork | Kyle's Personal Website</title>
+  <title>Python 多进程：用 multiprocessing.Process 代替 os.fork 的另一个理由 | Kyle 的个人网站</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1HW3BHV24S"></script>
     <script>
@@ -87,7 +90,7 @@
   </style>
 </noscript>
 
-<link rel="alternate" href="/atom.xml" title="Kyle's Personal Website" type="application/atom+xml">
+<link rel="alternate" href="/atom.xml" title="Kyle 的个人网站" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -97,7 +100,7 @@
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"><div class="site-brand-container">
   <div class="site-nav-toggle">
-    <div class="toggle" aria-label="Toggle navigation bar">
+    <div class="toggle" aria-label="切换导航栏">
       <span class="toggle-line toggle-line-first"></span>
       <span class="toggle-line toggle-line-middle"></span>
       <span class="toggle-line toggle-line-last"></span>
@@ -108,7 +111,7 @@
 
     <a href="/" class="brand" rel="start">
       <span class="logo-line-before"><i></i></span>
-      <h1 class="site-title">Kyle's Personal Website</h1>
+      <h1 class="site-title">Kyle 的个人网站</h1>
       <span class="logo-line-after"><i></i></span>
     </a>
   </div>
@@ -121,32 +124,38 @@
 
 
 
+<nav class="site-editions" aria-label="网站语言">
+  <a href="/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a>
+  <a href="/en/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/" lang="en" hreflang="en">English</a>
+</nav>
+
+
 
 <nav class="site-nav">
   <ul id="menu" class="menu">
         <li class="menu-item menu-item-home">
 
-    <a href="/" rel="section"><i class="fa fa-fw fa-home"></i>Home</a>
+    <a href="/" rel="section"><i class="fa fa-fw fa-home"></i>首页</a>
 
   </li>
         <li class="menu-item menu-item-about">
 
-    <a href="/about/" rel="section"><i class="fa fa-fw fa-user"></i>About</a>
+    <a href="/about/" rel="section"><i class="fa fa-fw fa-user"></i>关于</a>
 
   </li>
         <li class="menu-item menu-item-gallery">
 
-    <a href="/gallery/" rel="section"><i class="fa fa-fw fa-camera"></i>Gallery</a>
+    <a href="/gallery/" rel="section"><i class="fa fa-fw fa-camera"></i>摄影</a>
 
   </li>
         <li class="menu-item menu-item-categories">
 
-    <a href="/categories/" rel="section"><i class="fa fa-fw fa-th"></i>Categories</a>
+    <a href="/categories/" rel="section"><i class="fa fa-fw fa-th"></i>分类</a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-fw fa-archive"></i>Archives</a>
+    <a href="/archives/" rel="section"><i class="fa fa-fw fa-archive"></i>归档</a>
 
   </li>
         <li class="menu-item menu-item-rss">
@@ -184,8 +193,8 @@
     
   
   
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
-    <link itemprop="mainEntityOfPage" href="http://骞.wang/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/">
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://骞.wang/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.jpg">
@@ -194,11 +203,11 @@
     </span>
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Kyle's Personal Website">
+      <meta itemprop="name" content="Kyle 的个人网站">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Python Multiprocessing: Another Reason to Use multiprocessing.Process Instead of os.fork
+          Python 多进程：用 multiprocessing.Process 代替 os.fork 的另一个理由
         </h1>
 
         <div class="post-meta">
@@ -206,48 +215,48 @@
               <span class="post-meta-item-icon">
                 <i class="fa fa-calendar-o"></i>
               </span>
-              <span class="post-meta-item-text">Posted on</span>
+              <span class="post-meta-item-text">发表于</span>
 
-              <time title="Created: 2024-06-06 22:34:44" itemprop="dateCreated datePublished" datetime="2024-06-06T22:34:44-07:00">2024-06-06</time>
+              <time title="创建时间：2024-06-06 22:34:44" itemprop="dateCreated datePublished" datetime="2024-06-06T22:34:44-07:00">2024-06-06</time>
             </span>
               <span class="post-meta-item">
                 <span class="post-meta-item-icon">
                   <i class="fa fa-calendar-check-o"></i>
                 </span>
-                <span class="post-meta-item-text">Edited on</span>
-                <time title="Modified: 2024-10-11 15:43:05" itemprop="dateModified" datetime="2024-10-11T15:43:05-07:00">2024-10-11</time>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-12-12 22:58:26" itemprop="dateModified" datetime="2026-12-12T22:58:26-08:00">2026-12-12</time>
               </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
                 <i class="fa fa-folder-o"></i>
               </span>
-              <span class="post-meta-item-text">In</span>
+              <span class="post-meta-item-text">分类于</span>
                 <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
                   <a href="/categories/tech/" itemprop="url" rel="index"><span itemprop="name">tech</span></a>
                 </span>
             </span>
 
           
-            <span class="post-meta-item" title="Views" id="busuanzi_container_page_pv" style="display: none;">
+            <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv" style="display: none;">
               <span class="post-meta-item-icon">
                 <i class="fa fa-eye"></i>
               </span>
-              <span class="post-meta-item-text">Views: </span>
+              <span class="post-meta-item-text">阅读次数：</span>
               <span id="busuanzi_value_page_pv"></span>
             </span><br>
-            <span class="post-meta-item" title="Symbols count in article">
+            <span class="post-meta-item" title="本文字数">
               <span class="post-meta-item-icon">
                 <i class="fa fa-file-word-o"></i>
               </span>
-                <span class="post-meta-item-text">Symbols count in article: </span>
+                <span class="post-meta-item-text">本文字数：</span>
               <span>1.5k</span>
             </span>
-            <span class="post-meta-item" title="Reading time">
+            <span class="post-meta-item" title="阅读时长">
               <span class="post-meta-item-icon">
                 <i class="fa fa-clock-o"></i>
               </span>
-                <span class="post-meta-item-text">Reading time &asymp;</span>
-              <span>6 mins.</span>
+                <span class="post-meta-item-text">阅读时长 &asymp;</span>
+              <span>6 分钟</span>
             </span>
 
         </div>
@@ -260,81 +269,65 @@
 
       
         <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/hint.css/2.4.1/hint.min.css"><blockquote>
-<p>This article is a translation by ChatGPT4o, check <a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/612380673">this</a> out if you read Chinese.</p>
+<p>这篇文章的英文版由 ChatGPT-4o 翻译。也可以阅读<a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/612380673">最初发布的中文原文</a>。</p>
 </blockquote>
-<h1 id="TL-DR"><a href="#TL-DR" class="headerlink" title="TL;DR"></a>TL;DR</h1><p>When you spawn processes with <code>multiprocessing.Process</code> and select <code>fork</code> as the start method, there are additional operations performed besides just invoking <code>os.fork</code>, such as invoking some after-fork hooks registered by other objects. You can’t trigger these hooks if using <code>os.fork</code> directly, potentially leading to errors.</p>
+<h1 id="简要说明"><a href="#简要说明" class="headerlink" title="简要说明"></a>简要说明</h1><p>用 <code>multiprocessing.Process</code> 启动子进程并选择 <code>fork</code> 作为启动方式时，Python 会在直接调用 <code>os.fork</code> 之外做一些额外的工作，例如调用其他对象注册的 fork 后回调。直接用 <code>os.fork</code> 不会触发这些回调，在某些情况下就会出错。</p>
 <span id="more"></span>
 
-<h1 id="Introduction"><a href="#Introduction" class="headerlink" title="Introduction"></a>Introduction</h1><p>Recently, I dived a little bit into Python’s multiprocessing module and was impressed by the limitation of it. </p>
-<p>I often heard that for multi-process programming, you should not use <code>os.fork</code> directly but use <code>multiprocessing.Process</code> instead. I never really understood why though. But some popular projects, such as Gunicorn, use <code>os.fork</code> to <a target="_blank" rel="noopener" href="https://github.com/benoitc/gunicorn/blob/master/gunicorn/arbiter.py#L567">spawn child processes</a>.</p>
-<p>I got some insights when solving <a target="_blank" rel="noopener" href="https://stackoverflow.com/questions/37692262/python-multiprocessing-assertionerror-can-only-join-a-child-process">this problem</a>, which merely through exceptions during cleanup and does not impact the runtime.</p>
-<p>However, during sick leave, I looked through issues on CPython repository tagged with “expert-multiprocessing” and found an <a target="_blank" rel="noopener" href="https://github.com/python/cpython/issues/101320">interesting issue</a>, where using correct method to start subprocesses or not significantly impacts runtime.</p>
-<h1 id="The-Problem"><a href="#The-Problem" class="headerlink" title="The Problem"></a>The Problem</h1><p>In this issue, the author was trying to</p>
+<h1 id="缘起"><a href="#缘起" class="headerlink" title="缘起"></a>缘起</h1><p>最近我读了一些 Python 的 <code>multiprocessing</code> 实现，才意识到这个模块有不少限制。</p>
+<p>以前常听人说，写多进程程序时应该用 <code>multiprocessing.Process</code>，尽量别直接调用 <code>os.fork</code>。我一直没搞明白原因，因为 Gunicorn 这样的项目也会直接用 <a target="_blank" rel="noopener" href="https://github.com/benoitc/gunicorn/blob/master/gunicorn/arbiter.py#L567"><code>os.fork</code> 启动子进程</a>。</p>
+<p>我在解决 <a target="_blank" rel="noopener" href="https://stackoverflow.com/questions/37692262/python-multiprocessing-assertionerror-can-only-join-a-child-process">一个断言错误</a> 时有了一点头绪。那个错误只发生在清理阶段，对程序运行本身没有影响。后来休病假时，我翻了翻 CPython 仓库里带有 <code>expert-multiprocessing</code> 标签的问题，看到 <a target="_blank" rel="noopener" href="https://github.com/python/cpython/issues/101320">一个有趣的例子</a>。在这里，选哪种方式启动子进程会直接影响程序能不能正常跑。</p>
+<h1 id="问题"><a href="#问题" class="headerlink" title="问题"></a>问题</h1><p>这个问题的作者想做以下几件事：</p>
 <ol>
-<li>create a <code>Manager</code> object in the main process;</li>
-<li>create a <code>dict</code> in the <code>Manager</code> process which has a corresponding <code>DictProxy</code> object in the main process and is <strong>initialized</strong>;</li>
-<li>manually serialize the <code>DictProxy</code>;</li>
-<li>fork a child process and restore the <code>DictProxy</code> in the child process;</li>
-<li>access to the dictionary concurrently from both processes.</li>
+<li>在主进程创建一个 <code>Manager</code>。</li>
+<li>在 Manager 进程里建一个 <code>dict</code>，得到对应的 <code>DictProxy</code>，<strong>并给字典写入初始数据</strong>。</li>
+<li>手动序列化 <code>DictProxy</code>。</li>
+<li>Fork 出一个子进程，在子进程里恢复 <code>DictProxy</code>。</li>
+<li>从两个进程同时访问这个字典。</li>
 </ol>
-<p>Here’s the code:</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> os</span><br><span class="line"><span class="keyword">from</span> multiprocessing.managers <span class="keyword">import</span> SyncManager</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&#x27;__main__&#x27;</span>:</span><br><span class="line">    manager = SyncManager(authkey=<span class="string">b&#x27;test&#x27;</span>)</span><br><span class="line">    manager.start()</span><br><span class="line">    address = manager.address</span><br><span class="line">    d = manager.<span class="built_in">dict</span>()</span><br><span class="line">    pickled_dict = d.__reduce__()</span><br><span class="line">    pickled_dict[<span class="number">1</span>][-<span class="number">1</span>][<span class="string">&quot;authkey&quot;</span>] = <span class="string">b&quot;test&quot;</span></span><br><span class="line">    <span class="built_in">print</span>(pickled_dict)</span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">1000</span>):</span><br><span class="line">        d[i] = i</span><br><span class="line"></span><br><span class="line">    child_id = os.fork()</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> child_id != <span class="number">0</span>:</span><br><span class="line">        <span class="comment"># in parent process</span></span><br><span class="line">        <span class="comment"># do something on the proxy object forever</span></span><br><span class="line">        i = <span class="number">0</span></span><br><span class="line">        <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">            d[i % <span class="number">1000</span>] = i % <span class="number">3434</span></span><br><span class="line">            i += <span class="number">1</span></span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        <span class="comment"># in child process</span></span><br><span class="line"></span><br><span class="line">        <span class="comment"># connect to manager process</span></span><br><span class="line">        child_manager = SyncManager(address=address, authkey=<span class="string">b&#x27;test&#x27;</span>)</span><br><span class="line">        child_manager.connect()</span><br><span class="line"></span><br><span class="line">        <span class="comment"># rebuild the dictionary proxy</span></span><br><span class="line">        proxy_obj = pickled_dict[<span class="number">0</span>](*pickled_dict[<span class="number">1</span>])</span><br><span class="line"></span><br><span class="line">        <span class="comment"># read the proxy object forever</span></span><br><span class="line">        <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">            <span class="built_in">print</span>(<span class="built_in">list</span>(proxy_obj.values())[:<span class="number">10</span>])</span><br></pre></td></tr></table></figure>
-
-<p>Running this code throws an exception: <code>_pickle.UnpicklingError: invalid load key, &#39;\x0a&#39;</code>.</p>
-<p>The author also provided another code snippet, which didn’t use the standard <code>dict</code> data type, instead, he registered a custom class to the <code>manager</code> and used locks in the member methods of this class. Then the code worked. At the beginning, this information seems useful, but it’s proved to be quite confusing later.</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> os</span><br><span class="line"><span class="keyword">from</span> multiprocessing.managers <span class="keyword">import</span> SyncManager</span><br><span class="line"><span class="keyword">from</span> threading <span class="keyword">import</span> RLock</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">SyncedDictionary</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="comment"># store the data in the instance</span></span><br><span class="line">        self.data = &#123;&#125;</span><br><span class="line">        self.lock = RLock()</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;init from <span class="subst">&#123;os.getpid()&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">add</span>(<span class="params">self, k, v</span>):</span><br><span class="line">        <span class="keyword">with</span> self.lock:</span><br><span class="line">            self.data[k] = v</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">get_values</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">with</span> self.lock:</span><br><span class="line">            <span class="keyword">return</span> <span class="built_in">list</span>(self.data.values())</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&#x27;__main__&#x27;</span>:</span><br><span class="line">    <span class="comment"># custom class</span></span><br><span class="line"></span><br><span class="line">    SyncManager.register(<span class="string">&quot;custom&quot;</span>, SyncedDictionary)</span><br><span class="line">    manager = SyncManager(authkey=<span class="string">b&#x27;test&#x27;</span>)</span><br><span class="line">    manager.start()</span><br><span class="line">    address = manager.address</span><br><span class="line"></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;from main pid <span class="subst">&#123;os.getpid()&#125;</span>&quot;</span>)</span><br><span class="line">    custom_dict = manager.custom()</span><br><span class="line">    pickled_dict = custom_dict.__reduce__()</span><br><span class="line">    pickled_dict[<span class="number">1</span>][-<span class="number">1</span>][<span class="string">&quot;authkey&quot;</span>] = <span class="string">b&quot;test&quot;</span></span><br><span class="line">    <span class="built_in">print</span>(pickled_dict)</span><br><span class="line">    child_id = os.fork()</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> child_id != <span class="number">0</span>:</span><br><span class="line">        <span class="comment"># in parent, do work on the proxy object forever</span></span><br><span class="line">        i = <span class="number">0</span></span><br><span class="line">        <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">            custom_dict.add(i % <span class="number">1000</span>, i % <span class="number">3434</span>)</span><br><span class="line">            i += <span class="number">1</span></span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line"></span><br><span class="line">        <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">3</span>):</span><br><span class="line">            os.fork() <span class="comment"># even more child processes...</span></span><br><span class="line"></span><br><span class="line">        <span class="built_in">print</span>(os.getpid())</span><br><span class="line">        <span class="comment"># in children</span></span><br><span class="line">        <span class="comment"># connect to manager process</span></span><br><span class="line">        child_manager = SyncManager(address=address, authkey=<span class="string">b&#x27;test&#x27;</span>)</span><br><span class="line">        child_manager.connect()</span><br><span class="line"></span><br><span class="line">        <span class="comment"># rebuild the dictionary proxy</span></span><br><span class="line">        proxy_obj = pickled_dict[<span class="number">0</span>](*pickled_dict[<span class="number">1</span>])</span><br><span class="line">        <span class="comment"># read on the proxy object forever</span></span><br><span class="line">        <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">            <span class="built_in">list</span>(proxy_obj.get_values())[:<span class="number">10</span>]</span><br></pre></td></tr></table></figure>
-
-<h1 id="Background"><a href="#Background" class="headerlink" title="Background"></a>Background</h1><h2 id="The-Manager"><a href="#The-Manager" class="headerlink" title="The Manager"></a>The Manager</h2><p>In the <code>multiprocessing</code> module, users can create a <code>Manager</code> object in the main process, which will starts a new process(called the manager process), and keeps a proxy object in the main process.</p>
-<p>The proxy communicates with the manager process via sockets (It’s likely using pipes on Windows, but I haven’t looked into it). Objects created through this proxy are actually created in the manager process. The proxy sends instructions to the manager process to control operations like creating objects and calling member methods.</p>
-<p>Other processes can access this object by creating a proxy and connecting to the socket address the manager process is listening on. This design makes it convenient to share objects between different processes.</p>
-<h2 id="Register-Classes-with-Manager"><a href="#Register-Classes-with-Manager" class="headerlink" title="Register Classes with Manager"></a>Register Classes with Manager</h2><p>The standard library has registered some classes ahead, such as <code>dict</code> and <code>Array</code>. Custom classes can also be registered using the <a target="_blank" rel="noopener" href="https://github.com/python/cpython/blob/14e1506a6d7056c38fbbc0797268dcf783f91243/Lib/multiprocessing/managers.py#L701">register</a> method. </p>
-<p>For more details, see the <a target="_blank" rel="noopener" href="https://docs.python.org/3/library/multiprocessing.html">multiprocessing — Process-based parallelism documentation</a>, or better yet, check the source code: <a target="_blank" rel="noopener" href="https://github.com/python/cpython/blob/main/Lib/multiprocessing/managers.py">multiprocessing&#x2F;managers.py</a>.</p>
-<h1 id="Conflicted-Communication-Stream"><a href="#Conflicted-Communication-Stream" class="headerlink" title="Conflicted Communication Stream"></a>Conflicted Communication Stream</h1><p>Based on the exception message, and after debugging, I found that the communication data streams of two processes with the manager process might be mixed, which failed the decoding.</p>
-<p>As mentioned above, the proxy in the main process communicates with the manager process through socket to call methods. But how is this communication created?</p>
-<p>The <a target="_blank" rel="noopener" href="https://github.com/python/cpython/blob/main/Lib/multiprocessing/managers.py#L811"><code>BaseProxy._callmethod</code></a> method, which is used by the proxy to call methods, will first check if there’s an existing connection in its TLS (Thread-Local Storage). If so, just reuse it; otherwise, it will invoke <a target="_blank" rel="noopener" href="https://github.com/python/cpython/blob/main/Lib/multiprocessing/managers.py#L802"><code>BaseProxy._connect</code></a> to establish a new connection:</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">_connect</span>(<span class="params">self</span>):</span><br><span class="line">    util.debug(<span class="string">&#x27;making connection to manager&#x27;</span>)</span><br><span class="line">    name = process.current_process().name</span><br><span class="line">    <span class="keyword">if</span> threading.current_thread().name != <span class="string">&#x27;MainThread&#x27;</span>:</span><br><span class="line">        name += <span class="string">&#x27;|&#x27;</span> + threading.current_thread().name</span><br><span class="line">    conn = self._Client(self._token.address, authkey=self._authkey)</span><br><span class="line">    dispatch(conn, <span class="literal">None</span>, <span class="string">&#x27;accept_connection&#x27;</span>, (name,))</span><br><span class="line">    self._tls.connection = conn</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_callmethod</span>(<span class="params">self, methodname, args=(<span class="params"></span>), kwds=&#123;&#125;</span>):</span><br><span class="line">    <span class="string">&#x27;&#x27;&#x27;</span></span><br><span class="line"><span class="string">    Try to call a method of the referent and return a copy of the result</span></span><br><span class="line"><span class="string">    &#x27;&#x27;&#x27;</span></span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        conn = self._tls.connection</span><br><span class="line">    <span class="keyword">except</span> AttributeError:</span><br><span class="line">        util.debug(<span class="string">&#x27;thread %r does not own a connection&#x27;</span>,</span><br><span class="line">                   threading.current_thread().name)</span><br><span class="line">        self._connect()</span><br><span class="line">        conn = self._tls.connection</span><br><span class="line"></span><br><span class="line">    conn.send((self._<span class="built_in">id</span>, methodname, args, kwds))</span><br><span class="line">    kind, result = conn.recv()</span><br></pre></td></tr></table></figure>
-
-<p><a target="_blank" rel="noopener" href="https://github.com/python/cpython/blob/main/Lib/multiprocessing/managers.py#L761">This</a> describes how to reuse the connection in TLS:</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, token, serializer, manager=<span class="literal">None</span>, authkey=<span class="literal">None</span>, exposed=<span class="literal">None</span>, incref=<span class="literal">True</span>, manager_owned=<span class="literal">False</span></span>):</span><br><span class="line">    <span class="keyword">with</span> BaseProxy._mutex:</span><br><span class="line">        tls_idset = BaseProxy._address_to_local.get(token.address, <span class="literal">None</span>)</span><br><span class="line">        <span class="keyword">if</span> tls_idset <span class="keyword">is</span> <span class="literal">None</span>:</span><br><span class="line">            tls_idset = util.ForkAwareLocal(), ProcessLocalSet()</span><br><span class="line">            BaseProxy._address_to_local[token.address] = tls_idset</span><br><span class="line">    self._tls = tls_idset[<span class="number">0</span>]</span><br></pre></td></tr></table></figure>
-
-<p>We can see that <code>self._tls</code> is of type <code>util.ForkAwareLocal</code>, a subclass of <code>threading.local</code>, which is stored in TLS and defined as:</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">ForkAwareLocal</span>(threading.local):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self</span>):</span><br><span class="line">        register_after_fork(self, <span class="keyword">lambda</span> obj : obj.__dict__.clear())</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__reduce__</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> <span class="built_in">type</span>(self), ()</span><br></pre></td></tr></table></figure>
-
-<p>During forking, the TLS data in parent process <a target="_blank" rel="noopener" href="https://stackoverflow.com/questions/60807085/does-data-stored-in-threading-local-get-passed-to-child-processes-started-with-p/60807086#60807086">is copied to the child process</a>. If a connection has already been created before forking, both parent and child processes will communicate through the same socket, which causes conflicts.</p>
-<h1 id="Why-multiprocessing-Process-works-fine"><a href="#Why-multiprocessing-Process-works-fine" class="headerlink" title="Why multiprocessing.Process works fine?"></a>Why multiprocessing.Process works fine?</h1><p>How does <code>multiprocessing.Process</code> avoid this problem?</p>
-<p>Through the definition of <code>ForkAwareLocal</code>, we can see that it registers a lambda function (<code>lambda obj: obj.__dict__.clear()</code>) via <code>register_after_fork</code> in its constructor. This lambda function clears the object’s <code>__dict__</code>, which stores attributes.</p>
-<p><code>register_after_fork</code> registers functions to a global registry named <code>_afterfork_registry</code>. And these functions are called sequentially in <code>_run_after_forkers</code></p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">_afterfork_registry = weakref.WeakValueDictionary()</span><br><span class="line">_afterfork_counter = itertools.count()</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_run_after_forkers</span>():</span><br><span class="line">    items = <span class="built_in">list</span>(_afterfork_registry.items())</span><br><span class="line">    items.sort()</span><br><span class="line">    <span class="keyword">for</span> (index, ident, func), obj <span class="keyword">in</span> items:</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            func(obj)</span><br><span class="line">        <span class="keyword">except</span> Exception <span class="keyword">as</span> e:</span><br><span class="line">            info(<span class="string">&#x27;after forker raised exception %s&#x27;</span>, e)</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">register_after_fork</span>(<span class="params">obj, func</span>):</span><br><span class="line">    _afterfork_registry[(<span class="built_in">next</span>(_afterfork_counter), <span class="built_in">id</span>(obj), func)] = obj</span><br></pre></td></tr></table></figure>
-
-<p>To summarize, as long as we trigger the hook function registered by <code>ForkAwareLocal</code>(the lambda function) by calling <code>_run_after_forkers</code>, we can clear the attributes in <code>self._tls</code>. Then when we invoke <code>_callmethod</code>, it will raise <code>AttributeError</code> and prompt the proxy to create a new connection to the manager process. Then there will be no conflict since processes no long use the same connection now.</p>
-<p>But who calls this <code>_run_after_forkers</code>? A global search indicates that it’s in <code>BaseProcess._after_fork</code>. And <code>BaseProcess</code> is the superclass of <code>multiprocessing.Process</code>.</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@staticmethod</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_after_fork</span>():</span><br><span class="line">    <span class="keyword">from</span> . <span class="keyword">import</span> util</span><br><span class="line">    util._finalizer_registry.clear()</span><br><span class="line">    util._run_after_forkers()</span><br></pre></td></tr></table></figure>
-
-<p>If interested, you can dive deep. The entire invoke chain is:</p>
+<p>代码如下：</p>
+<p>@@CODE0@@</p>
+<p>运行后会抛出 <code>_pickle.UnpicklingError: invalid load key, &#39;\x0a&#39;</code>。</p>
+<p>作者还给出了第二段代码。他往 Manager 里注册了一个自定义类，用类方法来读写字典，并在对象内部加锁。这一版能正常运行。乍看，自定义类型和锁似乎是线索，后来才发现它们很容易把人带偏。</p>
+<p>@@CODE1@@</p>
+<h1 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h1><h2 id="Manager"><a href="#Manager" class="headerlink" title="Manager"></a>Manager</h2><p>在 <code>multiprocessing</code> 里，可以创建一个 <code>Manager</code> 实例。它会启动称为 Manager 的新进程。由它管理的 <code>dict</code>、<code>Array</code> 等共享对象存放在这个子进程中。</p>
+<p>主进程持有的是代理对象。代理通过套接字向 Manager 进程发送请求，由 Manager 进程在实际对象上执行相应的操作。</p>
+<h2 id="向-Manager-注册类型"><a href="#向-Manager-注册类型" class="headerlink" title="向 Manager 注册类型"></a>向 Manager 注册类型</h2><p>标准库已经<a target="_blank" rel="noopener" href="https://github.com/python/cpython/blob/14e1506a6d7056c38fbbc0797268dcf783f91243/Lib/multiprocessing/managers.py#L701">注册</a>了 <code>dict</code>、<code>Array</code> 等常见类型，也可以给 Manager 注册自己定义的类型。</p>
+<p>进一步的说明可参阅 <a target="_blank" rel="noopener" href="https://docs.python.org/3/library/multiprocessing.html">Python 的 multiprocessing 文档</a> 和 <a target="_blank" rel="noopener" href="https://github.com/python/cpython/blob/main/Lib/multiprocessing/managers.py"><code>multiprocessing/managers.py</code> 源码</a>。</p>
+<h1 id="两个进程共用一条连接"><a href="#两个进程共用一条连接" class="headerlink" title="两个进程共用一条连接"></a>两个进程共用一条连接</h1><p>调试后，我发现两个进程在同一条通信流上收发数据，导致解码失败。</p>
+<p>代理对象靠套接字和 Manager 服务器通信。<a target="_blank" rel="noopener" href="https://github.com/python/cpython/blob/14e1506a6d7056c38fbbc0797268dcf783f91243/Lib/multiprocessing/managers.py#L802">这段代码</a>显示，Proxy 会按线程缓存连接。它第一次调用远端方法时才建立连接，把连接存在本地的 <code>self._tls</code>，之后的请求继续复用它。</p>
+<p>@@CODE2@@</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/python/cpython/blob/main/Lib/multiprocessing/managers.py#L761"><code>BaseProxy.__init__</code></a> 也显示，连接缓存是按服务器地址复用的：</p>
+<p>@@CODE3@@</p>
+<p><code>self._tls</code> 的类型是 <code>ForkAwareLocal</code>，继承自 <code>threading.local</code>：</p>
+<p>@@CODE4@@</p>
+<p>Fork 时，父进程的<a target="_blank" rel="noopener" href="https://stackoverflow.com/questions/60807085/does-data-stored-in-threading-local-get-passed-to-child-processes-started-with-p/60807086#60807086">线程本地数据也会被复制到子进程</a>。如果父进程在 fork 之前已经建立了连接，父子进程就会通过同一个套接字通信，请求和响应可能彼此干扰。</p>
+<h1 id="为什么-multiprocessing-Process-可以正常运行？"><a href="#为什么-multiprocessing-Process-可以正常运行？" class="headerlink" title="为什么 multiprocessing.Process 可以正常运行？"></a>为什么 multiprocessing.Process 可以正常运行？</h1><p><code>ForkAwareLocal</code> 在构造时调用 <code>register_after_fork</code>，注册了一个会清空自身属性的回调：</p>
+<p>@@CODE5@@</p>
+<p><code>_run_after_forkers</code> 会依次执行这些回调：</p>
+<p>@@CODE6@@</p>
+<p>一旦回调清空了 <code>ForkAwareLocal</code> 的属性，子进程就找不到缓存里的旧连接。下一次调用代理时，读取 <code>self._tls.connection</code> 会触发 <code>AttributeError</code>，于是代理建立一条新的连接，两个进程各用各的套接字。</p>
+<p>那么，谁会调用 <code>_run_after_forkers</code>？在源码里搜索可见，入口是 <code>BaseProcess._after_fork</code>。后者是 <code>multiprocessing.Process</code> 所属类继承体系中的方法：</p>
+<p>@@CODE7@@</p>
+<p>相关调用链如下：</p>
 <ul>
-<li><code>multiprocessing.context.Process.start</code></li>
-<li><code>multiprocessing.process.BaseProcess.start</code></li>
-<li><code>multiprocessing.context.Process._Popen</code></li>
-<li><code>multiprocessing.context.ForkProcess._Popen</code></li>
-<li><code>multiprocessing.popen_fork.Popen._launch</code></li>
-<li><code>multiprocessing.process.BaseProcess._bootstrap</code></li>
-<li><code>multiprocessing.process.BaseProcess.after_fork</code></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/python/cpython/blob/main/Lib/multiprocessing/process.py#L110"><code>multiprocessing.context.Process.start</code></a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/python/cpython/blob/main/Lib/multiprocessing/context.py#L281"><code>multiprocessing.context.BaseProcess.start</code></a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/python/cpython/blob/main/Lib/multiprocessing/context.py#L224"><code>multiprocessing.context.Process._Popen</code></a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/python/cpython/blob/main/Lib/multiprocessing/popen_fork.py#L61"><code>multiprocessing.popen_fork.Popen._launch</code></a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/python/cpython/blob/main/Lib/multiprocessing/process.py#L284"><code>multiprocessing.context.Process._bootstrap</code></a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/python/cpython/blob/main/Lib/multiprocessing/process.py#L338"><code>multiprocessing.context.BaseProcess._after_fork</code></a></li>
 </ul>
-<p>Only when you use <code>multiprocessing.Process</code> to spawn a process, the attributes in <code>self._tls</code> can be cleared by the hook and conflicts can be avoided.</p>
-<h1 id="Solutions"><a href="#Solutions" class="headerlink" title="Solutions"></a>Solutions</h1><p>Knowing the cause, I prompted several solutions (all based on the author’s first code snippet in the Github issue):</p>
-<h2 id="1-Manually-update-the-connection"><a href="#1-Manually-update-the-connection" class="headerlink" title="1. Manually update the connection"></a>1. Manually update the connection</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">proxy_obj = pickled_dict[<span class="number">0</span>](*pickled_dict[<span class="number">1</span>])</span><br><span class="line">proxy_obj._connect() <span class="comment"># create new conn</span></span><br></pre></td></tr></table></figure>
-
-<h2 id="2-Manually-call-the-hook-function"><a href="#2-Manually-call-the-hook-function" class="headerlink" title="2. Manually call the hook function"></a>2. Manually call the hook function</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> multiprocessing.util <span class="keyword">import</span> _run_after_forkers</span><br><span class="line"></span><br><span class="line">pid = os.fork()</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> pid == <span class="number">0</span>:</span><br><span class="line">    <span class="comment"># in child</span></span><br><span class="line">    _run_after_forkers()</span><br></pre></td></tr></table></figure>
-
-<h2 id="Use-multiprocessing-Process-instead-of-os-fork"><a href="#Use-multiprocessing-Process-instead-of-os-fork" class="headerlink" title="Use multiprocessing.Process instead of os.fork"></a>Use <code>multiprocessing.Process</code> instead of <code>os.fork</code></h2><p>Just follow the documents. Note that the proxy objects can be passed to <code>Process</code> as parameters.</p>
-<h1 id="Debugging-Tips"><a href="#Debugging-Tips" class="headerlink" title="Debugging Tips"></a>Debugging Tips</h1><p>You can use this snippet to set the multiprocessing internal logger’s level to debug to print more information without modifying the source code:</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> logging</span><br><span class="line"><span class="keyword">from</span> multiprocessing.util <span class="keyword">import</span> log_to_stderr</span><br><span class="line"></span><br><span class="line">log_to_stderr(logging.DEBUG)</span><br></pre></td></tr></table></figure>
-
-<h1 id="PS"><a href="#PS" class="headerlink" title="PS"></a>PS</h1><p>Why did I say the author’s second example is somehow confusing?</p>
-<p>Because the essential difference between the two code snippets is not that one uses a built-in type and the other a custom type. The key is that the first assigns values to the shared object before forking which generates a connection in TLS. The second does not assign values before forking. If you add an assignment before forking in the second snippet, you will get the same result:</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">1000</span>):</span><br><span class="line">    custom_dict.add(i, i) </span><br></pre></td></tr></table></figure>
-
-<h1 id="Conclusion"><a href="#Conclusion" class="headerlink" title="Conclusion"></a>Conclusion</h1><p>Multi-process programming in Python is not a very pleasant thing to do, due to a lack of detailed documents and you have to dive into source code. Moreover, in order to avoid resource leaks, the <code>multiprocessing</code> module has many built-in hooks and additional processes to manage resources, which weakens developers’ abilities to manage them precisely.</p>
+<p>用 <code>multiprocessing.Process</code> 以 fork 方式启动进程时，这条路径会触发清理回调，子进程就能用自己的连接访问共享字典。</p>
+<h1 id="解决办法"><a href="#解决办法" class="headerlink" title="解决办法"></a>解决办法</h1><p>知道原因后，可以从原问题里的第一个示例出发，用下面几种办法处理。</p>
+<h2 id="1-手动重新连接"><a href="#1-手动重新连接" class="headerlink" title="1. 手动重新连接"></a>1. 手动重新连接</h2><p>@@CODE8@@</p>
+<h2 id="2-手动调用-fork-后的回调"><a href="#2-手动调用-fork-后的回调" class="headerlink" title="2. 手动调用 fork 后的回调"></a>2. 手动调用 fork 后的回调</h2><p>@@CODE9@@</p>
+<h2 id="使用-multiprocessing-Process-启动子进程"><a href="#使用-multiprocessing-Process-启动子进程" class="headerlink" title="使用 multiprocessing.Process 启动子进程"></a>使用 multiprocessing.Process 启动子进程</h2><p>按 <code>multiprocessing</code> 文档里的方法启动即可。代理对象可以直接作为参数传给 <code>Process</code>。</p>
+<h1 id="调试技巧"><a href="#调试技巧" class="headerlink" title="调试技巧"></a>调试技巧</h1><p>可以用下面的代码把 <code>multiprocessing</code> 的内部日志调到调试级别，无需修改库的源码：</p>
+<p>@@CODE10@@</p>
+<h1 id="补充"><a href="#补充" class="headerlink" title="补充"></a>补充</h1><p>回头看第二个能运行的例子，真正的区别在于第一个例子在 fork 前已经给共享字典写了数据，因而提前建立了连接。第二个例子在 fork 前没有写字典。如果也在它 fork 前加上一行赋值，就会出现同样的问题：</p>
+<p>@@CODE11@@</p>
+<h1 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h1><p>Python 的多进程编程有时挺费劲。文档没说清的细节往往要到源码里找，而库为了准确管理共享资源和避免泄漏，又需要在生命周期里做不少额外的工作。</p>
 
     </div>
 
@@ -346,14 +339,14 @@
 <div>
 <ul class="post-copyright">
   <li class="post-copyright-author">
-    <strong>Post author:  </strong>Kyle Wang
+    <strong>本文作者： </strong>Kyle Wang
   </li>
   <li class="post-copyright-link">
-    <strong>Post link: </strong>
-    <a href="http://骞.wang/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/" title="Python Multiprocessing: Another Reason to Use multiprocessing.Process Instead of os.fork">http://骞.wang/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/</a>
+    <strong>本文链接：</strong>
+    <a href="https://骞.wang/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/" title="Python 多进程：用 multiprocessing.Process 代替 os.fork 的另一个理由">https://骞.wang/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/</a>
   </li>
   <li class="post-copyright-license">
-    <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fa fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
+    <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fa fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
   </li>
 </ul>
 </div>
@@ -371,12 +364,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2024/06/07/The-GREASE-Mechanism-in-TLS/" rel="prev" title="The GREASE Mechanism in TLS">
-      <i class="fa fa-chevron-left"></i> The GREASE Mechanism in TLS
+    <a href="/2024/06/07/The-GREASE-Mechanism-in-TLS/" rel="prev" title="TLS 中的 GREASE 机制">
+      <i class="fa fa-chevron-left"></i> TLS 中的 GREASE 机制
     </a></div>
       <div class="post-nav-item">
-    <a href="/2024/09/30/Make-Your-Win-Behave-Like-Mac-Use-Mac-Magic-Tracepad-and-HHKB-on-a-ThinkPad/" rel="next" title="Make Your Win Behave Like Mac: Use Mac Magic TracePad and HHKB on a ThinkPad">
-      Make Your Win Behave Like Mac: Use Mac Magic TracePad and HHKB on a ThinkPad <i class="fa fa-chevron-right"></i>
+    <a href="/2024/09/30/Make-Your-Win-Behave-Like-Mac-Use-Mac-Magic-Tracepad-and-HHKB-on-a-ThinkPad/" rel="next" title="让 Windows 用起来像 Mac：在 ThinkPad 上使用妙控板和 HHKB">
+      让 Windows 用起来像 Mac：在 ThinkPad 上使用妙控板和 HHKB <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -427,16 +420,16 @@
 
       <ul class="sidebar-nav motion-element">
         <li class="sidebar-nav-toc">
-          Table of Contents
+          文章目录
         </li>
         <li class="sidebar-nav-overview">
-          Overview
+          站点概览
         </li>
       </ul>
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#TL-DR"><span class="nav-number">1.</span> <span class="nav-text">TL;DR</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Introduction"><span class="nav-number">2.</span> <span class="nav-text">Introduction</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#The-Problem"><span class="nav-number">3.</span> <span class="nav-text">The Problem</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Background"><span class="nav-number">4.</span> <span class="nav-text">Background</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#The-Manager"><span class="nav-number">4.1.</span> <span class="nav-text">The Manager</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Register-Classes-with-Manager"><span class="nav-number">4.2.</span> <span class="nav-text">Register Classes with Manager</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Conflicted-Communication-Stream"><span class="nav-number">5.</span> <span class="nav-text">Conflicted Communication Stream</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Why-multiprocessing-Process-works-fine"><span class="nav-number">6.</span> <span class="nav-text">Why multiprocessing.Process works fine?</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Solutions"><span class="nav-number">7.</span> <span class="nav-text">Solutions</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-Manually-update-the-connection"><span class="nav-number">7.1.</span> <span class="nav-text">1. Manually update the connection</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-Manually-call-the-hook-function"><span class="nav-number">7.2.</span> <span class="nav-text">2. Manually call the hook function</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Use-multiprocessing-Process-instead-of-os-fork"><span class="nav-number">7.3.</span> <span class="nav-text">Use multiprocessing.Process instead of os.fork</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Debugging-Tips"><span class="nav-number">8.</span> <span class="nav-text">Debugging Tips</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#PS"><span class="nav-number">9.</span> <span class="nav-text">PS</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Conclusion"><span class="nav-number">10.</span> <span class="nav-text">Conclusion</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%AE%80%E8%A6%81%E8%AF%B4%E6%98%8E"><span class="nav-number">1.</span> <span class="nav-text">简要说明</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%BC%98%E8%B5%B7"><span class="nav-number">2.</span> <span class="nav-text">缘起</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%97%AE%E9%A2%98"><span class="nav-number">3.</span> <span class="nav-text">问题</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-number">4.</span> <span class="nav-text">背景</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Manager"><span class="nav-number">4.1.</span> <span class="nav-text">Manager</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%91-Manager-%E6%B3%A8%E5%86%8C%E7%B1%BB%E5%9E%8B"><span class="nav-number">4.2.</span> <span class="nav-text">向 Manager 注册类型</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%A4%E4%B8%AA%E8%BF%9B%E7%A8%8B%E5%85%B1%E7%94%A8%E4%B8%80%E6%9D%A1%E8%BF%9E%E6%8E%A5"><span class="nav-number">5.</span> <span class="nav-text">两个进程共用一条连接</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88-multiprocessing-Process-%E5%8F%AF%E4%BB%A5%E6%AD%A3%E5%B8%B8%E8%BF%90%E8%A1%8C%EF%BC%9F"><span class="nav-number">6.</span> <span class="nav-text">为什么 multiprocessing.Process 可以正常运行？</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95"><span class="nav-number">7.</span> <span class="nav-text">解决办法</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E6%89%8B%E5%8A%A8%E9%87%8D%E6%96%B0%E8%BF%9E%E6%8E%A5"><span class="nav-number">7.1.</span> <span class="nav-text">1. 手动重新连接</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E6%89%8B%E5%8A%A8%E8%B0%83%E7%94%A8-fork-%E5%90%8E%E7%9A%84%E5%9B%9E%E8%B0%83"><span class="nav-number">7.2.</span> <span class="nav-text">2. 手动调用 fork 后的回调</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8-multiprocessing-Process-%E5%90%AF%E5%8A%A8%E5%AD%90%E8%BF%9B%E7%A8%8B"><span class="nav-number">7.3.</span> <span class="nav-text">使用 multiprocessing.Process 启动子进程</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%B0%83%E8%AF%95%E6%8A%80%E5%B7%A7"><span class="nav-number">8.</span> <span class="nav-text">调试技巧</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%A1%A5%E5%85%85"><span class="nav-number">9.</span> <span class="nav-text">补充</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%BB%93%E8%AF%AD"><span class="nav-number">10.</span> <span class="nav-text">结语</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 
@@ -450,20 +443,22 @@
 <div class="site-state-wrap motion-element">
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
-          <a href="/archives">
-          <span class="site-state-item-count">6</span>
-          <span class="site-state-item-name">posts</span>
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">7</span>
+          <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
+          
         <span class="site-state-item-count">1</span>
-        <span class="site-state-item-name">categories</span></a>
+        <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
-        <span class="site-state-item-count">10</span>
-        <span class="site-state-item-name">tags</span></a>
+        <span class="site-state-item-count">12</span>
+        <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
 </div>
@@ -506,16 +501,16 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-area-chart"></i>
     </span>
-      <span class="post-meta-item-text">Symbols count total: </span>
-    <span title="Symbols count total">5k</span>
+      <span class="post-meta-item-text">站点总字数：</span>
+    <span title="站点总字数">5k</span>
     <span class="post-meta-divider">|</span>
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-      <span class="post-meta-item-text">Reading time total &asymp;</span>
-    <span title="Reading time total">17 mins.</span>
+      <span class="post-meta-item-text">站点阅读时长 &asymp;</span>
+    <span title="站点阅读时长">19 分钟</span>
 </div>
-  <div class="powered-by">Powered by <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
   </div>
 
         
@@ -525,7 +520,7 @@
       <span class="post-meta-item-icon">
         <i class="fa fa-user"></i>
       </span>
-      <span class="site-uv" title="Total Visitors">
+      <span class="site-uv" title="总访客量">
         <span id="busuanzi_value_site_uv"></span>
       </span>
     </span>
@@ -534,7 +529,7 @@
       <span class="post-meta-item-icon">
         <i class="fa fa-eye"></i>
       </span>
-      <span class="site-pv" title="Total Views">
+      <span class="site-pv" title="总访问量">
         <span id="busuanzi_value_site_pv"></span>
       </span>
     </span>

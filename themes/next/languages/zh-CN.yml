@@ -11,10 +11,17 @@ menu:
   categories: 分类
   tags: 标签
   about: 关于
+  gallery: 摄影
+  language: 网站语言
   search: 搜索
   schedule: 日程表
   sitemap: 站点地图
   commonweal: 公益 404
+gallery:
+  view_all: 查看全部照片
+  tags: 照片标签
+  empty: 暂无照片。
+
 sidebar:
   overview: 站点概览
   toc: 文章目录

@@ -5,9 +5,12 @@ pinned:
   - underwater-macro/PC060199.webp
   - underwater-macro/PC060076.webp
 
+r2_originals:
+  underwater-macro: https://img.xn--jh6a.wang/gallery/underwater-macro/
+
 tags:
   macro:
-    label: 微距
+    label: macro
     paths:
       - underwater-macro/
   diving:

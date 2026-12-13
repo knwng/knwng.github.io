@@ -12,10 +12,17 @@ menu:
   categories: Categories
   tags: Tags
   about: About
+  gallery: Gallery
+  language: Site language
   search: Search
   schedule: Schedule
   sitemap: Sitemap
   commonweal: Commonweal 404
+
+gallery:
+  view_all: View all photos
+  tags: Gallery tags
+  empty: No photos yet.
 
 sidebar:
   overview: Overview

@@ -1,6 +1,8 @@
 ---
 title: About Me
 date: 2024-04-01 22:47:55
+original_lang: en
+translation_title: "关于我"
 ---
 
 My name is Qian Wang (pronounced “Chien Wong”), but you can call me Kyle.

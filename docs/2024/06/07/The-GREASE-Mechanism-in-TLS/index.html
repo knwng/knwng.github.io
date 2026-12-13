@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
@@ -20,21 +20,24 @@
     var CONFIG = {"hostname":"xn--jh6a.wang","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"always","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":true,"show_result":true,"style":"default"},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="This article is a translation by ChatGPT4o, check this out if you read Chinese.    A few days ago, while reading about JARM, a novel TLS server fingerprinting tool proposed by Salesforce, I noticed th">
+  <meta name="description" content="这篇文章的英文版由 ChatGPT-4o 翻译。也可以阅读最初发布的中文原文。   前几天，我在读 Salesforce 介绍 TLS 服务器指纹工具 JARM 的文章时，注意到它在构造 TLS ClientHello 消息时用到了一个名为 choose_grease() 的函数。我就顺着这个函数查了一下 GREASE 机制。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="The GREASE Mechanism in TLS">
-<meta property="og:url" content="http://骞.wang/2024/06/07/The-GREASE-Mechanism-in-TLS/index.html">
-<meta property="og:site_name" content="Kyle&#39;s Personal Website">
-<meta property="og:description" content="This article is a translation by ChatGPT4o, check this out if you read Chinese.    A few days ago, while reading about JARM, a novel TLS server fingerprinting tool proposed by Salesforce, I noticed th">
-<meta property="og:locale" content="en_US">
+<meta property="og:title" content="TLS 中的 GREASE 机制">
+<meta property="og:url" content="https://骞.wang/2024/06/07/The-GREASE-Mechanism-in-TLS/index.html">
+<meta property="og:site_name" content="Kyle 的个人网站">
+<meta property="og:description" content="这篇文章的英文版由 ChatGPT-4o 翻译。也可以阅读最初发布的中文原文。   前几天，我在读 Salesforce 介绍 TLS 服务器指纹工具 JARM 的文章时，注意到它在构造 TLS ClientHello 消息时用到了一个名为 choose_grease() 的函数。我就顺着这个函数查了一下 GREASE 机制。">
+<meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2024-06-06T18:28:59.000Z">
-<meta property="article:modified_time" content="2024-10-11T22:43:12.362Z">
+<meta property="article:modified_time" content="2026-12-13T06:58:26.421Z">
 <meta property="article:author" content="Kyle Wang">
 <meta property="article:tag" content="tls">
 <meta property="article:tag" content="security">
 <meta name="twitter:card" content="summary">
 
-<link rel="canonical" href="http://骞.wang/2024/06/07/The-GREASE-Mechanism-in-TLS/">
+<link rel="canonical" href="https://骞.wang/2024/06/07/The-GREASE-Mechanism-in-TLS/">
+<link rel="alternate" hreflang="zh-CN" href="https://xn--jh6a.wang/2024/06/07/The-GREASE-Mechanism-in-TLS/">
+<link rel="alternate" hreflang="en" href="https://xn--jh6a.wang/en/2024/06/07/The-GREASE-Mechanism-in-TLS/">
+<link rel="alternate" hreflang="x-default" href="https://xn--jh6a.wang/2024/06/07/The-GREASE-Mechanism-in-TLS/">
 
 
 <script id="page-configurations">
@@ -43,11 +46,11 @@
     sidebar: "",
     isHome : false,
     isPost : true,
-    lang   : 'en'
+    lang   : 'zh-CN'
   };
 </script>
 
-  <title>The GREASE Mechanism in TLS | Kyle's Personal Website</title>
+  <title>TLS 中的 GREASE 机制 | Kyle 的个人网站</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1HW3BHV24S"></script>
     <script>
@@ -87,7 +90,7 @@
   </style>
 </noscript>
 
-<link rel="alternate" href="/atom.xml" title="Kyle's Personal Website" type="application/atom+xml">
+<link rel="alternate" href="/atom.xml" title="Kyle 的个人网站" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -97,7 +100,7 @@
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"><div class="site-brand-container">
   <div class="site-nav-toggle">
-    <div class="toggle" aria-label="Toggle navigation bar">
+    <div class="toggle" aria-label="切换导航栏">
       <span class="toggle-line toggle-line-first"></span>
       <span class="toggle-line toggle-line-middle"></span>
       <span class="toggle-line toggle-line-last"></span>
@@ -108,7 +111,7 @@
 
     <a href="/" class="brand" rel="start">
       <span class="logo-line-before"><i></i></span>
-      <h1 class="site-title">Kyle's Personal Website</h1>
+      <h1 class="site-title">Kyle 的个人网站</h1>
       <span class="logo-line-after"><i></i></span>
     </a>
   </div>
@@ -121,32 +124,38 @@
 
 
 
+<nav class="site-editions" aria-label="网站语言">
+  <a href="/2024/06/07/The-GREASE-Mechanism-in-TLS/" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a>
+  <a href="/en/2024/06/07/The-GREASE-Mechanism-in-TLS/" lang="en" hreflang="en">English</a>
+</nav>
+
+
 
 <nav class="site-nav">
   <ul id="menu" class="menu">
         <li class="menu-item menu-item-home">
 
-    <a href="/" rel="section"><i class="fa fa-fw fa-home"></i>Home</a>
+    <a href="/" rel="section"><i class="fa fa-fw fa-home"></i>首页</a>
 
   </li>
         <li class="menu-item menu-item-about">
 
-    <a href="/about/" rel="section"><i class="fa fa-fw fa-user"></i>About</a>
+    <a href="/about/" rel="section"><i class="fa fa-fw fa-user"></i>关于</a>
 
   </li>
         <li class="menu-item menu-item-gallery">
 
-    <a href="/gallery/" rel="section"><i class="fa fa-fw fa-camera"></i>Gallery</a>
+    <a href="/gallery/" rel="section"><i class="fa fa-fw fa-camera"></i>摄影</a>
 
   </li>
         <li class="menu-item menu-item-categories">
 
-    <a href="/categories/" rel="section"><i class="fa fa-fw fa-th"></i>Categories</a>
+    <a href="/categories/" rel="section"><i class="fa fa-fw fa-th"></i>分类</a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-fw fa-archive"></i>Archives</a>
+    <a href="/archives/" rel="section"><i class="fa fa-fw fa-archive"></i>归档</a>
 
   </li>
         <li class="menu-item menu-item-rss">
@@ -184,8 +193,8 @@
     
   
   
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
-    <link itemprop="mainEntityOfPage" href="http://骞.wang/2024/06/07/The-GREASE-Mechanism-in-TLS/">
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://骞.wang/2024/06/07/The-GREASE-Mechanism-in-TLS/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.jpg">
@@ -194,11 +203,11 @@
     </span>
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Kyle's Personal Website">
+      <meta itemprop="name" content="Kyle 的个人网站">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          The GREASE Mechanism in TLS
+          TLS 中的 GREASE 机制
         </h1>
 
         <div class="post-meta">
@@ -206,48 +215,48 @@
               <span class="post-meta-item-icon">
                 <i class="fa fa-calendar-o"></i>
               </span>
-              <span class="post-meta-item-text">Posted on</span>
+              <span class="post-meta-item-text">发表于</span>
 
-              <time title="Created: 2024-06-06 11:28:59" itemprop="dateCreated datePublished" datetime="2024-06-06T11:28:59-07:00">2024-06-06</time>
+              <time title="创建时间：2024-06-06 11:28:59" itemprop="dateCreated datePublished" datetime="2024-06-06T11:28:59-07:00">2024-06-06</time>
             </span>
               <span class="post-meta-item">
                 <span class="post-meta-item-icon">
                   <i class="fa fa-calendar-check-o"></i>
                 </span>
-                <span class="post-meta-item-text">Edited on</span>
-                <time title="Modified: 2024-10-11 15:43:12" itemprop="dateModified" datetime="2024-10-11T15:43:12-07:00">2024-10-11</time>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-12-12 22:58:26" itemprop="dateModified" datetime="2026-12-12T22:58:26-08:00">2026-12-12</time>
               </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
                 <i class="fa fa-folder-o"></i>
               </span>
-              <span class="post-meta-item-text">In</span>
+              <span class="post-meta-item-text">分类于</span>
                 <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
                   <a href="/categories/tech/" itemprop="url" rel="index"><span itemprop="name">tech</span></a>
                 </span>
             </span>
 
           
-            <span class="post-meta-item" title="Views" id="busuanzi_container_page_pv" style="display: none;">
+            <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv" style="display: none;">
               <span class="post-meta-item-icon">
                 <i class="fa fa-eye"></i>
               </span>
-              <span class="post-meta-item-text">Views: </span>
+              <span class="post-meta-item-text">阅读次数：</span>
               <span id="busuanzi_value_page_pv"></span>
             </span><br>
-            <span class="post-meta-item" title="Symbols count in article">
+            <span class="post-meta-item" title="本文字数">
               <span class="post-meta-item-icon">
                 <i class="fa fa-file-word-o"></i>
               </span>
-                <span class="post-meta-item-text">Symbols count in article: </span>
+                <span class="post-meta-item-text">本文字数：</span>
               <span>884</span>
             </span>
-            <span class="post-meta-item" title="Reading time">
+            <span class="post-meta-item" title="阅读时长">
               <span class="post-meta-item-icon">
                 <i class="fa fa-clock-o"></i>
               </span>
-                <span class="post-meta-item-text">Reading time &asymp;</span>
-              <span>3 mins.</span>
+                <span class="post-meta-item-text">阅读时长 &asymp;</span>
+              <span>3 分钟</span>
             </span>
 
         </div>
@@ -259,49 +268,28 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/hint.css/2.4.1/hint.min.css"><blockquote><p>This article is a translation by ChatGPT4o, check <a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/343562875">this</a> out if you read Chinese.</p>
+        <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/hint.css/2.4.1/hint.min.css"><blockquote><p>这篇文章的英文版由 ChatGPT-4o 翻译。也可以阅读<a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/343562875">最初发布的中文原文</a>。</p>
 </blockquote>
 
-
-<p>A few days ago, while reading about JARM, a novel TLS server fingerprinting tool proposed by <a target="_blank" rel="noopener" href="https://engineering.salesforce.com/easily-identify-malicious-servers-on-the-internet-with-jarm-e095edac525a">Salesforce</a>, I noticed they used a <code>choose_grease()</code> function when constructing the TLS ClientHello record, which drove me to look into this GREASE mechanism.</p>
+<p>前几天，我在读 <a target="_blank" rel="noopener" href="https://engineering.salesforce.com/easily-identify-malicious-servers-on-the-internet-with-jarm-e095edac525a">Salesforce</a> 介绍 TLS 服务器指纹工具 JARM 的文章时，注意到它在构造 TLS ClientHello 消息时用到了一个名为 <code>choose_grease()</code> 的函数。我就顺着这个函数查了一下 GREASE 机制。</p>
 <span id="more"></span>
 
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Randomly choose a grease value</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">choose_grease</span>():</span><br><span class="line">    grease_list = [<span class="string">b&quot;\x0a\x0a&quot;</span>, <span class="string">b&quot;\x1a\x1a&quot;</span>, <span class="string">b&quot;\x2a\x2a&quot;</span>, <span class="string">b&quot;\x3a\x3a&quot;</span>, <span class="string">b&quot;\x4a\x4a&quot;</span>, <span class="string">b&quot;\x5a\x5a&quot;</span>, <span class="string">b&quot;\x6a\x6a&quot;</span>, <span class="string">b&quot;\x7a\x7a&quot;</span>, <span class="string">b&quot;\x8a\x8a&quot;</span>, <span class="string">b&quot;\x9a\x9a&quot;</span>, <span class="string">b&quot;\xaa\xaa&quot;</span>, <span class="string">b&quot;\xba\xba&quot;</span>, <span class="string">b&quot;\xca\xca&quot;</span>, <span class="string">b&quot;\xda\xda&quot;</span>, <span class="string">b&quot;\xea\xea&quot;</span>, <span class="string">b&quot;\xfa\xfa&quot;</span>]</span><br><span class="line">    <span class="keyword">return</span> random.choice(grease_list)</span><br></pre></td></tr></table></figure>
 
-<h1 id="What-is-GREASE"><a href="#What-is-GREASE" class="headerlink" title="What is GREASE?"></a>What is GREASE?</h1><p>GREASE stands for Generate Random Extensions And Sustain Extensibility, which was formally defined in <a target="_blank" rel="noopener" href="https://tools.ietf.org/html/rfc8701">RFC8701</a>. It’s a special mechanism to mitigate the difficulty in extending the TLS protocol in the future.</p>
-<p>For those familiar with TLS, you know that during the handshake phase, the client first sends a ClientHello record to the server, which includes supported TLS versions, CipherSuites types, and some extensions. If the server can process this, it returns a ServerHello record with the chosen CipherSuite and some extensions. For extensibility, some values for cipher and extension fields are reserved for future use. For example, <a target="_blank" rel="noopener" href="https://tools.ietf.org/html/rfc5246">TLSv1.2</a> introduced AEAD-type ciphers.</p>
-<p>Similarly, GREASE limits certain reserved values for these parameters, called GREASE values, which currently hold no meaning in the TLS protocol. For instance, GREASE values for CipherSuites and the Application-Layer Protocol Negotiation (ALPN) extension include:</p>
+<h1 id="GREASE-是什么？"><a href="#GREASE-是什么？" class="headerlink" title="GREASE 是什么？"></a>GREASE 是什么？</h1><p>GREASE 是 Generate Random Extensions And Sustain Extensibility 的缩写，由 <a target="_blank" rel="noopener" href="https://tools.ietf.org/html/rfc8701">RFC 8701</a> 正式定义。它用于降低 TLS 协议日后扩展的难度。</p>
+<p>在 TLS 握手过程中，客户端先发送一条 ClientHello 消息，列出自己支持的 TLS 版本、密码套件以及一些扩展。服务器处理后，会用 ServerHello 返回选定的密码套件和相关扩展。为了便于将来扩展协议，某些密码套件和扩展字段的取值会留待以后使用。例如，<a target="_blank" rel="noopener" href="https://tools.ietf.org/html/rfc5246">TLS 1.2</a> 引入了 AEAD 类型的密码套件。</p>
+<p>GREASE 同样设定了一批保留值，称为 GREASE 值。这些值在 TLS 中没有实际含义。例如，密码套件和应用层协议协商（ALPN）扩展使用的 GREASE 值包括：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&#123;0x0A,0x0A&#125;, &#123;0x1A,0x1A&#125;, &#123;0x2A,0x2A&#125;, &#123;0x3A,0x3A&#125;, &#123;0x4A,0x4A&#125;, &#123;0x5A,0x5A&#125;, &#123;0x6A,0x6A&#125;, &#123;0x7A,0x7A&#125;, &#123;0x8A,0x8A&#125;, &#123;0x9A,0x9A&#125;, &#123;0xAA,0xAA&#125;, &#123;0xBA,0xBA&#125;, &#123;0xCA,0xCA&#125;, &#123;0xDA,0xDA&#125;, &#123;0xEA,0xEA&#125;, &#123;0xFA,0xFA&#125;</span><br></pre></td></tr></table></figure>
 
-<p>The protocol specifies that when the client sends a ClientHello, it <strong>may</strong> select one or more GREASE values to be sent to the server.</p>
-<blockquote>
-<p>A client MAY select one or more GREASE cipher suite values and advertise them in the “cipher_suites” field.</p>
-</blockquote>
-<p>If the client receives a record from the server (e.g. ServerHello, Certificate, EncryptedExtensions, etc.) containing a GREASE value, it <strong>must</strong> reject the record and close the connection.</p>
-<blockquote>
-<p>Clients MUST reject GREASE values when negotiated by the server. In particular, the client MUST fail the connection if a GREASE value appears in any of the following</p>
-</blockquote>
-<p>Furthermore, when the server finds GREASE values in ClientHello:</p>
-<ol>
-<li>It <strong>must not</strong> use these GREASE values for further negotiation and must treat them as ordinary reserved values.</li>
-<li>It <strong>must</strong> ignore these values and use other available values in this field for negotiation.</li>
-</ol>
-<blockquote>
-<p>When processing a ClientHello, servers MUST NOT treat GREASE values differently from any unknown value. Servers MUST NOT negotiate any GREASE value when offered in a ClientHello. Servers MUST correctly ignore unknown values in a ClientHello and attempt to negotiate with one of the remaining parameters. (There may not be any known parameters remaining, in which case parameter negotiation will fail.)</p>
-</blockquote>
-<p>This is a brilliant design, akin to a prisoner’s dilemma. Every TLS library could be used both as a client or as a server. Given that there are several popular TLS libraries, there’s a great chance that the libraries used by the client and the server are different, which forces them to agree on this convention.</p>
-<p>Similarly, for parameters initially sent by the server, the RFC stipulates the behavior of the client and server.</p>
-<h1 id="Why-do-we-need-GREASE"><a href="#Why-do-we-need-GREASE" class="headerlink" title="Why do we need GREASE?"></a>Why do we need GREASE?</h1><p>One might wonder: if we want to reserve these values in the protocol, why don’t we just write them down in the protocol?</p>
-<p>This mechanism is based on practical considerations. Although RFCs are well-known and authoritative, they are merely standards made by the community. To be used in practice, they need to be implemented in libraries (such as OpenSSL, BoringSSL, etc.). In this conversion, the logic may deviate from the designer’s intent. This can cause significant problems for foundational network protocols deployed on a large scale, e.g. TLS.</p>
-<p>In the case of TLS, if we don’t have GREASE to constrain the implementations, libraries may only support the values in the current protocol and throw exceptions for unknown values.</p>
-<p>Although this implementation may work perfectly with the current protocol, when the IETF decides to upgrade it to have more CipherSuites values, libraries of newer protocol may fail to interact with older ones, hindering the deployment of the new protocol.</p>
-<p>It’s worth mentioning that GREASE values were initially set for the Version parameter, but it was removed in the final RFC.</p>
-<blockquote>
-<p>The values allocated above are thus no longer available for use as TLS or DTLS [RFC6347] version numbers.</p>
-</blockquote>
-<p>Therefore, in TLSv1.3, they have to use <code>supported_versions</code> extension to indicate the support for TLSv1.3, instead of using Version parameter, so that they can be compliant with TLSv1.2. For more details, see this Cloudflare <a target="_blank" rel="noopener" href="https://blog.cloudflare.com/why-tls-1-3-isnt-in-browsers-yet/">blog</a>.</p>
-<h1 id="Conclusion"><a href="#Conclusion" class="headerlink" title="Conclusion"></a>Conclusion</h1><p>In a large-scale system like the Internet, changes are difficult and always take a long time. The deployment and upgrade of foundational network protocols are among these challenges. Many protocols seem straightforward at first glances, but you can learn something when you dive deep.</p>
-<!-- # References -->
+<p>客户端发送 ClientHello 时，<strong>可以</strong>在 <code>cipher_suites</code> 等字段中选用一个或多个 GREASE 值。</p>
+<p>如果服务器在 ServerHello、Certificate、EncryptedExtensions 等消息的相关字段中协商了 GREASE 值，客户端<strong>必须</strong>让握手失败。</p>
+<p>服务器收到含有 GREASE 值的 ClientHello 时，<strong>必须</strong>将这些值按普通未知值处理，跳过它们，再用字段中其余可用的参数进行协商。如果没有剩余的可用参数，协商可以失败。</p>
+<p>我觉得这个设计很巧妙，像是某种囚徒困境。每个 TLS 库通常都可能被拿来做客户端或服务器，而通信两端很可能使用不同的库。这就促使不同实现都遵循同一套规则。对于由服务器先发送的参数，RFC 也规定了对应的行为。</p>
+<h1 id="为什么需要-GREASE？"><a href="#为什么需要-GREASE？" class="headerlink" title="为什么需要 GREASE？"></a>为什么需要 GREASE？</h1><p>一个自然的问题是，既然协议要预留一些取值，直接在规范里列出来不就行了吗？</p>
+<p>这里考虑的是实际部署。RFC 给出的是标准，各个软件库要把它写成代码。在这一过程中，实现可能偏离规范的意图。TLS 这种大规模部署的基础网络协议一旦遇到这种偏差，后续升级就容易出问题。</p>
+<p>以 TLS 为例，如果没有 GREASE，一些库在实现时可能会对当前协议未定义的值直接抛出异常。在当下的环境里它们看起来一切正常，等到 IETF 发布下一版协议、加入新的密码套件时，新旧实现之间就可能无法通信。</p>
+<p>GREASE 最初也为版本字段设置了保留值。RFC 8701 的最终版本说明，这些值作为 TLS 或 DTLS 版本号已不再可用，具体见 RFC 6347。TLS 1.3 改通过 <code>supported_versions</code> 扩展来通告版本，以保持与 TLS 1.2 的兼容。细节可以参阅 <a target="_blank" rel="noopener" href="https://blog.cloudflare.com/why-tls-1-3-isnt-in-actual-browsers-yet/">Cloudflare 的文章</a>。</p>
+<h1 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h1><p>互联网这样大规模的系统很难改变，演进也很慢。基础网络协议的部署和升级就是一个例子。很多协议乍看十分直接，往细处读，还有许多值得琢磨的设计。</p>
 
     </div>
 
@@ -313,14 +301,14 @@
 <div>
 <ul class="post-copyright">
   <li class="post-copyright-author">
-    <strong>Post author:  </strong>Kyle Wang
+    <strong>本文作者： </strong>Kyle Wang
   </li>
   <li class="post-copyright-link">
-    <strong>Post link: </strong>
-    <a href="http://骞.wang/2024/06/07/The-GREASE-Mechanism-in-TLS/" title="The GREASE Mechanism in TLS">http://骞.wang/2024/06/07/The-GREASE-Mechanism-in-TLS/</a>
+    <strong>本文链接：</strong>
+    <a href="https://骞.wang/2024/06/07/The-GREASE-Mechanism-in-TLS/" title="TLS 中的 GREASE 机制">https://骞.wang/2024/06/07/The-GREASE-Mechanism-in-TLS/</a>
   </li>
   <li class="post-copyright-license">
-    <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fa fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
+    <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fa fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
   </li>
 </ul>
 </div>
@@ -338,12 +326,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2024/04/02/first-post/" rel="prev" title="About Me">
-      <i class="fa fa-chevron-left"></i> About Me
+    <a href="/2024/04/02/first-post/" rel="prev" title="关于我">
+      <i class="fa fa-chevron-left"></i> 关于我
     </a></div>
       <div class="post-nav-item">
-    <a href="/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/" rel="next" title="Python Multiprocessing: Another Reason to Use multiprocessing.Process Instead of os.fork">
-      Python Multiprocessing: Another Reason to Use multiprocessing.Process Instead of os.fork <i class="fa fa-chevron-right"></i>
+    <a href="/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/" rel="next" title="Python 多进程：用 multiprocessing.Process 代替 os.fork 的另一个理由">
+      Python 多进程：用 multiprocessing.Process 代替 os.fork 的另一个理由 <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -394,16 +382,16 @@
 
       <ul class="sidebar-nav motion-element">
         <li class="sidebar-nav-toc">
-          Table of Contents
+          文章目录
         </li>
         <li class="sidebar-nav-overview">
-          Overview
+          站点概览
         </li>
       </ul>
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#What-is-GREASE"><span class="nav-number">1.</span> <span class="nav-text">What is GREASE?</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Why-do-we-need-GREASE"><span class="nav-number">2.</span> <span class="nav-text">Why do we need GREASE?</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Conclusion"><span class="nav-number">3.</span> <span class="nav-text">Conclusion</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#GREASE-%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="nav-number">1.</span> <span class="nav-text">GREASE 是什么？</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81-GREASE%EF%BC%9F"><span class="nav-number">2.</span> <span class="nav-text">为什么需要 GREASE？</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%BB%93%E8%AF%AD"><span class="nav-number">3.</span> <span class="nav-text">结语</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 
@@ -417,20 +405,22 @@
 <div class="site-state-wrap motion-element">
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
-          <a href="/archives">
-          <span class="site-state-item-count">6</span>
-          <span class="site-state-item-name">posts</span>
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">7</span>
+          <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
+          
         <span class="site-state-item-count">1</span>
-        <span class="site-state-item-name">categories</span></a>
+        <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
-        <span class="site-state-item-count">10</span>
-        <span class="site-state-item-name">tags</span></a>
+        <span class="site-state-item-count">12</span>
+        <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
 </div>
@@ -473,16 +463,16 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-area-chart"></i>
     </span>
-      <span class="post-meta-item-text">Symbols count total: </span>
-    <span title="Symbols count total">5k</span>
+      <span class="post-meta-item-text">站点总字数：</span>
+    <span title="站点总字数">5k</span>
     <span class="post-meta-divider">|</span>
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-      <span class="post-meta-item-text">Reading time total &asymp;</span>
-    <span title="Reading time total">17 mins.</span>
+      <span class="post-meta-item-text">站点阅读时长 &asymp;</span>
+    <span title="站点阅读时长">19 分钟</span>
 </div>
-  <div class="powered-by">Powered by <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
   </div>
 
         
@@ -492,7 +482,7 @@
       <span class="post-meta-item-icon">
         <i class="fa fa-user"></i>
       </span>
-      <span class="site-uv" title="Total Visitors">
+      <span class="site-uv" title="总访客量">
         <span id="busuanzi_value_site_uv"></span>
       </span>
     </span>
@@ -501,7 +491,7 @@
       <span class="post-meta-item-icon">
         <i class="fa fa-eye"></i>
       </span>
-      <span class="site-pv" title="Total Views">
+      <span class="site-pv" title="总访问量">
         <span id="busuanzi_value_site_pv"></span>
       </span>
     </span>

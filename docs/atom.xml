@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Kyle&#39;s Personal Website</title>
-  <icon>http://骞.wang/icon.png</icon>
+  <title>Kyle 的个人网站</title>
+  <icon>https://骞.wang/icon.png</icon>
   
-  <link href="http://骞.wang/atom.xml" rel="self"/>
+  <link href="https://骞.wang/atom.xml" rel="self"/>
   
-  <link href="http://骞.wang/"/>
-  <updated>2024-12-25T10:01:19.227Z</updated>
-  <id>http://骞.wang/</id>
+  <link href="https://骞.wang/"/>
+  <updated>2026-12-12T15:00:00.000Z</updated>
+  <id>https://骞.wang/</id>
   
   <author>
     <name>Kyle Wang</name>
@@ -17,40 +17,59 @@
   <generator uri="https://hexo.io/">Hexo</generator>
   
   <entry>
-    <title>How to Compile Triton Kernels Without GPU</title>
-    <link href="http://骞.wang/2024/12/26/How-to-compile-kernels-without-GPU-in-Triton/"/>
-    <id>http://骞.wang/2024/12/26/How-to-compile-kernels-without-GPU-in-Triton/</id>
+    <title>《都灵之马》：从尼采的轶事到电影剧本</title>
+    <link href="https://骞.wang/2026/12/12/The-Turin-Horse/"/>
+    <id>https://骞.wang/2026/12/12/The-Turin-Horse/</id>
+    <published>2026-12-12T15:00:00.000Z</published>
+    <updated>2026-12-12T15:00:00.000Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;故事从 1889 年 1 月的都灵讲起。据说，尼采在街头看见一个车夫鞭打一匹不肯走的马，便扑过去，搂住马的脖子哭了起来。克拉斯诺霍尔卡伊·拉斯洛把这则轶事写进了《最晚在都灵》，收在《世界在前进》里。贝拉·塔尔与阿格妮丝·赫拉尼茨基执导的电影《都灵之马》（2011）也从这段故事开场。故事讲完，留下一个问题：后来，那匹马怎么样了？电影把镜头转向一匹马、车夫和他的女儿，跟着他们在风暴里过了六天。&lt;a href=&quot;https://www.chinawriter.com.cn/n1/2025/1203/c404092-40616450.html&quot;&gt;《世界在前进》译后记&lt;/a&gt; &lt;a href=&quot;https://nfi.hu/en/core-films-1/films-3/feature-films-1/the-turin-horse.html&quot;&gt;匈牙利国家电影学院的影片资料&lt;/a&gt;&lt;/p&gt;</summary>
+    
+    
+    
+    
+    <category term="movie" scheme="https://骞.wang/tags/movie/"/>
+    
+    <category term="literature" scheme="https://骞.wang/tags/literature/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>如何在没有 GPU 的情况下编译 Triton 内核</title>
+    <link href="https://骞.wang/2024/12/26/How-to-compile-kernels-without-GPU-in-Triton/"/>
+    <id>https://骞.wang/2024/12/26/How-to-compile-kernels-without-GPU-in-Triton/</id>
     <published>2024-12-26T01:50:42.000Z</published>
-    <updated>2024-12-25T10:01:19.227Z</updated>
+    <updated>2026-12-13T06:58:26.419Z</updated>
     
     
-    <summary type="html">&lt;p&gt;Recently, I encountered a situation where I needed to contribute to Triton without access to any GPU.&lt;br&gt;The only device I had was my M3 Mac. After some experimentation, it turns out that Triton has a well-designed abstraction layer, and you don’t need a GPU if you only want to work at the compiler level (i.e., MLIR and LLVM).&lt;/p&gt;
-&lt;p&gt;The method is present in the codebase, but it’s not officially documented. I hope this guide will save someone else’s time.&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;最近我遇到一个问题：手头只有一台搭载 M3 的 Mac，却需要参与 Triton 的开发。我试了一阵，发现 Triton 的抽象层设计得很好。如果只做编译器层面的开发，也就是 MLIR 和 LLVM，就算手边没有 GPU，也能编译内核。&lt;/p&gt;
+&lt;p&gt;代码里已经有现成的做法，但官方文档没有介绍。希望这篇文章能帮遇到同样情况的人省点时间。&lt;/p&gt;</summary>
     
     
     
-    <category term="tech" scheme="http://骞.wang/categories/tech/"/>
+    <category term="tech" scheme="https://骞.wang/categories/tech/"/>
     
     
-    <category term="triton" scheme="http://骞.wang/tags/triton/"/>
+    <category term="triton" scheme="https://骞.wang/tags/triton/"/>
     
-    <category term="ml" scheme="http://骞.wang/tags/ml/"/>
+    <category term="ml" scheme="https://骞.wang/tags/ml/"/>
     
-    <category term="ai" scheme="http://骞.wang/tags/ai/"/>
+    <category term="ai" scheme="https://骞.wang/tags/ai/"/>
     
-    <category term="compiler" scheme="http://骞.wang/tags/compiler/"/>
+    <category term="compiler" scheme="https://骞.wang/tags/compiler/"/>
     
   </entry>
   
   <entry>
-    <title>Package Conflict of Triton in PyTorch ROCm PYPI Distribution</title>
-    <link href="http://骞.wang/2024/10/15/Package-Conflict-of-Triton-in-PyTorch-ROCm-PYPI-Distribution/"/>
-    <id>http://骞.wang/2024/10/15/Package-Conflict-of-Triton-in-PyTorch-ROCm-PYPI-Distribution/</id>
+    <title>PyTorch 的 ROCm 发行包与 Triton 的安装冲突</title>
+    <link href="https://骞.wang/2024/10/15/Package-Conflict-of-Triton-in-PyTorch-ROCm-PYPI-Distribution/"/>
+    <id>https://骞.wang/2024/10/15/Package-Conflict-of-Triton-in-PyTorch-ROCm-PYPI-Distribution/</id>
     <published>2024-10-15T05:58:39.000Z</published>
-    <updated>2024-10-15T05:58:39.303Z</updated>
+    <updated>2026-12-13T06:58:26.420Z</updated>
     
     
-    <summary type="html">&lt;h1 id=&quot;TL-DR&quot;&gt;&lt;a href=&quot;#TL-DR&quot; class=&quot;headerlink&quot; title=&quot;TL;DR&quot;&gt;&lt;/a&gt;TL;DR&lt;/h1&gt;&lt;p&gt;When you install PyTorch on the ROCm platform for an AMD GPU, a &lt;code&gt;pytorch-triton-rocm&lt;/code&gt; package will be installed along with it. If you also install Triton at the same time, you may encounter a version conflict, which can be tricky to resolve.&lt;/p&gt;</summary>
+    <summary type="html">&lt;h1 id=&quot;简要说明&quot;&gt;&lt;a href=&quot;#简要说明&quot; class=&quot;headerlink&quot; title=&quot;简要说明&quot;&gt;&lt;/a&gt;简要说明&lt;/h1&gt;&lt;p&gt;在 AMD GPU 上安装 ROCm 版 PyTorch 时，安装程序会同时装上 &lt;code&gt;pytorch-triton-rocm&lt;/code&gt;。如果此时再安装独立的 Triton 包，可能会遇到难以排查的版本冲突。&lt;/p&gt;</summary>
     
     
     
@@ -58,88 +77,87 @@
   </entry>
   
   <entry>
-    <title>Make Your Win Behave Like Mac: Use Mac Magic TracePad and HHKB on a ThinkPad</title>
-    <link href="http://骞.wang/2024/09/30/Make-Your-Win-Behave-Like-Mac-Use-Mac-Magic-Tracepad-and-HHKB-on-a-ThinkPad/"/>
-    <id>http://骞.wang/2024/09/30/Make-Your-Win-Behave-Like-Mac-Use-Mac-Magic-Tracepad-and-HHKB-on-a-ThinkPad/</id>
+    <title>让 Windows 用起来像 Mac：在 ThinkPad 上使用妙控板和 HHKB</title>
+    <link href="https://骞.wang/2024/09/30/Make-Your-Win-Behave-Like-Mac-Use-Mac-Magic-Tracepad-and-HHKB-on-a-ThinkPad/"/>
+    <id>https://骞.wang/2024/09/30/Make-Your-Win-Behave-Like-Mac-Use-Mac-Magic-Tracepad-and-HHKB-on-a-ThinkPad/</id>
     <published>2024-09-29T22:41:26.000Z</published>
-    <updated>2024-10-11T22:42:58.288Z</updated>
+    <updated>2026-12-13T06:58:26.420Z</updated>
     
     
-    <summary type="html">&lt;p&gt;Recently, for some reason(sadly), I have to use ThinkPad and Windows for work. It has been a long time since my last time using a Windows laptop. But with some plugins and key remapping, I managed to imitate a mac-like experience on Windows.&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;最近因为工作需要，我得用 ThinkPad 和 Windows。离上次用 Windows 笔记本已经很久了。我装了几个工具，重新映射了一些按键，总算把它调到了接近 Mac 的手感。&lt;/p&gt;</summary>
     
     
     
-    <category term="tech" scheme="http://骞.wang/categories/tech/"/>
+    <category term="tech" scheme="https://骞.wang/categories/tech/"/>
     
     
-    <category term="mac" scheme="http://骞.wang/tags/mac/"/>
+    <category term="mac" scheme="https://骞.wang/tags/mac/"/>
     
-    <category term="ease-of-use" scheme="http://骞.wang/tags/ease-of-use/"/>
+    <category term="ease-of-use" scheme="https://骞.wang/tags/ease-of-use/"/>
     
   </entry>
   
   <entry>
-    <title>Python Multiprocessing: Another Reason to Use multiprocessing.Process Instead of os.fork</title>
-    <link href="http://骞.wang/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/"/>
-    <id>http://骞.wang/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/</id>
+    <title>Python 多进程：用 multiprocessing.Process 代替 os.fork 的另一个理由</title>
+    <link href="https://骞.wang/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/"/>
+    <id>https://骞.wang/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/</id>
     <published>2024-06-07T05:34:44.000Z</published>
-    <updated>2024-10-11T22:43:05.035Z</updated>
+    <updated>2026-12-13T06:58:26.420Z</updated>
     
     
     <summary type="html">&lt;blockquote&gt;
-&lt;p&gt;This article is a translation by ChatGPT4o, check &lt;a href=&quot;https://zhuanlan.zhihu.com/p/612380673&quot;&gt;this&lt;/a&gt; out if you read Chinese.&lt;/p&gt;
+&lt;p&gt;这篇文章的英文版由 ChatGPT-4o 翻译。也可以阅读&lt;a href=&quot;https://zhuanlan.zhihu.com/p/612380673&quot;&gt;最初发布的中文原文&lt;/a&gt;。&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;h1 id=&quot;TL-DR&quot;&gt;&lt;a href=&quot;#TL-DR&quot; class=&quot;headerlink&quot; title=&quot;TL;DR&quot;&gt;&lt;/a&gt;TL;DR&lt;/h1&gt;&lt;p&gt;When you spawn processes with &lt;code&gt;multiprocessing.Process&lt;/code&gt; and select &lt;code&gt;fork&lt;/code&gt; as the start method, there are additional operations performed besides just invoking &lt;code&gt;os.fork&lt;/code&gt;, such as invoking some after-fork hooks registered by other objects. You can’t trigger these hooks if using &lt;code&gt;os.fork&lt;/code&gt; directly, potentially leading to errors.&lt;/p&gt;</summary>
+&lt;h1 id=&quot;简要说明&quot;&gt;&lt;a href=&quot;#简要说明&quot; class=&quot;headerlink&quot; title=&quot;简要说明&quot;&gt;&lt;/a&gt;简要说明&lt;/h1&gt;&lt;p&gt;用 &lt;code&gt;multiprocessing.Process&lt;/code&gt; 启动子进程并选择 &lt;code&gt;fork&lt;/code&gt; 作为启动方式时，Python 会在直接调用 &lt;code&gt;os.fork&lt;/code&gt; 之外做一些额外的工作，例如调用其他对象注册的 fork 后回调。直接用 &lt;code&gt;os.fork&lt;/code&gt; 不会触发这些回调，在某些情况下就会出错。&lt;/p&gt;</summary>
     
     
     
-    <category term="tech" scheme="http://骞.wang/categories/tech/"/>
+    <category term="tech" scheme="https://骞.wang/categories/tech/"/>
     
     
-    <category term="python" scheme="http://骞.wang/tags/python/"/>
+    <category term="python" scheme="https://骞.wang/tags/python/"/>
     
-    <category term="multi-process" scheme="http://骞.wang/tags/multi-process/"/>
+    <category term="multi-process" scheme="https://骞.wang/tags/multi-process/"/>
     
   </entry>
   
   <entry>
-    <title>The GREASE Mechanism in TLS</title>
-    <link href="http://骞.wang/2024/06/07/The-GREASE-Mechanism-in-TLS/"/>
-    <id>http://骞.wang/2024/06/07/The-GREASE-Mechanism-in-TLS/</id>
+    <title>TLS 中的 GREASE 机制</title>
+    <link href="https://骞.wang/2024/06/07/The-GREASE-Mechanism-in-TLS/"/>
+    <id>https://骞.wang/2024/06/07/The-GREASE-Mechanism-in-TLS/</id>
     <published>2024-06-06T18:28:59.000Z</published>
-    <updated>2024-10-11T22:43:12.362Z</updated>
+    <updated>2026-12-13T06:58:26.421Z</updated>
     
     
-    <summary type="html">&lt;blockquote&gt;&lt;p&gt;This article is a translation by ChatGPT4o, check &lt;a href=&quot;https://zhuanlan.zhihu.com/p/343562875&quot;&gt;this&lt;/a&gt; out if you read Chinese.&lt;/p&gt;
+    <summary type="html">&lt;blockquote&gt;&lt;p&gt;这篇文章的英文版由 ChatGPT-4o 翻译。也可以阅读&lt;a href=&quot;https://zhuanlan.zhihu.com/p/343562875&quot;&gt;最初发布的中文原文&lt;/a&gt;。&lt;/p&gt;
 &lt;/blockquote&gt;
 
-
-&lt;p&gt;A few days ago, while reading about JARM, a novel TLS server fingerprinting tool proposed by &lt;a href=&quot;https://engineering.salesforce.com/easily-identify-malicious-servers-on-the-internet-with-jarm-e095edac525a&quot;&gt;Salesforce&lt;/a&gt;, I noticed they used a &lt;code&gt;choose_grease()&lt;/code&gt; function when constructing the TLS ClientHello record, which drove me to look into this GREASE mechanism.&lt;/p&gt;</summary>
+&lt;p&gt;前几天，我在读 &lt;a href=&quot;https://engineering.salesforce.com/easily-identify-malicious-servers-on-the-internet-with-jarm-e095edac525a&quot;&gt;Salesforce&lt;/a&gt; 介绍 TLS 服务器指纹工具 JARM 的文章时，注意到它在构造 TLS ClientHello 消息时用到了一个名为 &lt;code&gt;choose_grease()&lt;/code&gt; 的函数。我就顺着这个函数查了一下 GREASE 机制。&lt;/p&gt;</summary>
     
     
     
-    <category term="tech" scheme="http://骞.wang/categories/tech/"/>
+    <category term="tech" scheme="https://骞.wang/categories/tech/"/>
     
     
-    <category term="tls" scheme="http://骞.wang/tags/tls/"/>
+    <category term="tls" scheme="https://骞.wang/tags/tls/"/>
     
-    <category term="security" scheme="http://骞.wang/tags/security/"/>
+    <category term="security" scheme="https://骞.wang/tags/security/"/>
     
   </entry>
   
   <entry>
-    <title>About Me</title>
-    <link href="http://骞.wang/2024/04/02/first-post/"/>
-    <id>http://骞.wang/2024/04/02/first-post/</id>
+    <title>关于我</title>
+    <link href="https://骞.wang/2024/04/02/first-post/"/>
+    <id>https://骞.wang/2024/04/02/first-post/</id>
     <published>2024-04-02T06:08:11.000Z</published>
-    <updated>2024-10-11T22:43:37.344Z</updated>
+    <updated>2026-12-13T06:58:26.421Z</updated>
     
     
       
       
         
         
-    <summary type="html">&lt;link rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;https://cdn.jsdelivr.net/hint.css/2.4.1/hint.min.css&quot;&gt;&lt;p&gt;My name is Qian Wang(pronounced</summary>
+    <summary type="html">&lt;link rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;https://cdn.jsdelivr.net/hint.css/2.4.1/hint.min.css&quot;&gt;&lt;p&gt;我叫王骞（Qian Wang），也可以叫我</summary>
         
       
     

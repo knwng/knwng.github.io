@@ -11,8 +11,8 @@
   {%- if is_home_first_page() and site.galleryPreview.length %}
     <section class="gallery-preview" aria-labelledby="gallery-preview-title">
       <header class="gallery-preview-header">
-        <h2 id="gallery-preview-title">Gallery</h2>
-        <a href="{{ url_for('gallery/') }}">View all photos</a>
+        <h2 id="gallery-preview-title">{{ __('menu.gallery') }}</h2>
+        <a href="{{ url_for('gallery/') }}">{{ __('gallery.view_all') }}</a>
       </header>
       {{- gallery.grid(site.galleryPreview) }}
     </section>

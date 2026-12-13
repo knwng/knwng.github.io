@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Kyle&#39;s Personal Website</title>
+  <icon>https://骞.wang/en/icon.png</icon>
+  
+  <link href="https://骞.wang/en/atom.xml" rel="self"/>
+  
+  <link href="https://骞.wang/en/"/>
+  <updated>2026-12-12T15:00:00.000Z</updated>
+  <id>https://骞.wang/en/</id>
+  
+  <author>
+    <name>Kyle Wang</name>
+    
+  </author>
+  
+  <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>The Turin Horse: From Nietzsche’s Anecdote to the Screenplay</title>
+    <link href="https://骞.wang/en/2026/12/12/The-Turin-Horse/"/>
+    <id>https://骞.wang/en/2026/12/12/The-Turin-Horse/</id>
+    <published>2026-12-12T15:00:00.000Z</published>
+    <updated>2026-12-12T15:00:00.000Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;The story begins in Turin in January 1889. Nietzsche is said to have seen a cab driver whipping a horse that refused to move. He rushed over, threw his arms around its neck, and burst into tears. László Krasznahorkai retells the anecdote in “At the Latest, in Turin,” collected in &lt;em&gt;The World Goes On&lt;/em&gt;. It also opens &lt;em&gt;The Turin Horse&lt;/em&gt; (2011), directed by Béla Tarr and Ágnes Hranitzky. The story leaves a question hanging: what happened to the horse? The film follows a horse, a carter, and his daughter through six days of a windstorm. &lt;a href=&quot;https://www.ndbooks.com/book/the-world-goes-on/&quot;&gt;&lt;em&gt;The World Goes On&lt;/em&gt;&lt;/a&gt; &lt;a href=&quot;https://nfi.hu/en/core-films-1/films-3/feature-films-1/the-turin-horse.html&quot;&gt;National Film Institute Hungary&lt;/a&gt;&lt;/p&gt;</summary>
+    
+    
+    
+    
+    <category term="movie" scheme="https://骞.wang/en/tags/movie/"/>
+    
+    <category term="literature" scheme="https://骞.wang/en/tags/literature/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>How to Compile Triton Kernels Without GPU</title>
+    <link href="https://骞.wang/en/2024/12/26/How-to-compile-kernels-without-GPU-in-Triton/"/>
+    <id>https://骞.wang/en/2024/12/26/How-to-compile-kernels-without-GPU-in-Triton/</id>
+    <published>2024-12-26T01:50:42.000Z</published>
+    <updated>2026-12-13T06:58:26.419Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;Recently, I encountered a situation where I needed to contribute to Triton without access to any GPU.&lt;br&gt;The only device I had was my M3 Mac. After some experimentation, it turns out that Triton has a well-designed abstraction layer, and you don’t need a GPU if you only want to work at the compiler level (i.e., MLIR and LLVM).&lt;/p&gt;
+&lt;p&gt;The method is present in the codebase, but it’s not officially documented. I hope this guide will save someone else’s time.&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="tech" scheme="https://骞.wang/en/categories/tech/"/>
+    
+    
+    <category term="triton" scheme="https://骞.wang/en/tags/triton/"/>
+    
+    <category term="ml" scheme="https://骞.wang/en/tags/ml/"/>
+    
+    <category term="ai" scheme="https://骞.wang/en/tags/ai/"/>
+    
+    <category term="compiler" scheme="https://骞.wang/en/tags/compiler/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Package Conflict of Triton in PyTorch ROCm PYPI Distribution</title>
+    <link href="https://骞.wang/en/2024/10/15/Package-Conflict-of-Triton-in-PyTorch-ROCm-PYPI-Distribution/"/>
+    <id>https://骞.wang/en/2024/10/15/Package-Conflict-of-Triton-in-PyTorch-ROCm-PYPI-Distribution/</id>
+    <published>2024-10-15T05:58:39.000Z</published>
+    <updated>2026-12-13T06:58:26.420Z</updated>
+    
+    
+    <summary type="html">&lt;h1 id=&quot;TL-DR&quot;&gt;&lt;a href=&quot;#TL-DR&quot; class=&quot;headerlink&quot; title=&quot;TL;DR&quot;&gt;&lt;/a&gt;TL;DR&lt;/h1&gt;&lt;p&gt;When you install PyTorch on the ROCm platform for an AMD GPU, a &lt;code&gt;pytorch-triton-rocm&lt;/code&gt; package will be installed along with it. If you also install Triton at the same time, you may encounter a version conflict, which can be tricky to resolve.&lt;/p&gt;</summary>
+    
+    
+    
+    
+  </entry>
+  
+  <entry>
+    <title>Make Your Win Behave Like Mac: Use Mac Magic TracePad and HHKB on a ThinkPad</title>
+    <link href="https://骞.wang/en/2024/09/30/Make-Your-Win-Behave-Like-Mac-Use-Mac-Magic-Tracepad-and-HHKB-on-a-ThinkPad/"/>
+    <id>https://骞.wang/en/2024/09/30/Make-Your-Win-Behave-Like-Mac-Use-Mac-Magic-Tracepad-and-HHKB-on-a-ThinkPad/</id>
+    <published>2024-09-29T22:41:26.000Z</published>
+    <updated>2026-12-13T06:58:26.420Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;Recently, for some reason(sadly), I have to use ThinkPad and Windows for work. It has been a long time since my last time using a Windows laptop. But with some plugins and key remapping, I managed to imitate a mac-like experience on Windows.&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="tech" scheme="https://骞.wang/en/categories/tech/"/>
+    
+    
+    <category term="mac" scheme="https://骞.wang/en/tags/mac/"/>
+    
+    <category term="ease-of-use" scheme="https://骞.wang/en/tags/ease-of-use/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Python Multiprocessing: Another Reason to Use multiprocessing.Process Instead of os.fork</title>
+    <link href="https://骞.wang/en/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/"/>
+    <id>https://骞.wang/en/2024/06/07/Python-Multiprocessing-Another-Reason-to-Use-multiprocessing-Process-Instead-of-os-fork/</id>
+    <published>2024-06-07T05:34:44.000Z</published>
+    <updated>2026-12-13T06:58:26.420Z</updated>
+    
+    
+    <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;This article is a translation by ChatGPT4o, check &lt;a href=&quot;https://zhuanlan.zhihu.com/p/612380673&quot;&gt;this&lt;/a&gt; out if you read Chinese.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&quot;TL-DR&quot;&gt;&lt;a href=&quot;#TL-DR&quot; class=&quot;headerlink&quot; title=&quot;TL;DR&quot;&gt;&lt;/a&gt;TL;DR&lt;/h1&gt;&lt;p&gt;When you spawn processes with &lt;code&gt;multiprocessing.Process&lt;/code&gt; and select &lt;code&gt;fork&lt;/code&gt; as the start method, there are additional operations performed besides just invoking &lt;code&gt;os.fork&lt;/code&gt;, such as invoking some after-fork hooks registered by other objects. You can’t trigger these hooks if using &lt;code&gt;os.fork&lt;/code&gt; directly, potentially leading to errors.&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="tech" scheme="https://骞.wang/en/categories/tech/"/>
+    
+    
+    <category term="python" scheme="https://骞.wang/en/tags/python/"/>
+    
+    <category term="multi-process" scheme="https://骞.wang/en/tags/multi-process/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>The GREASE Mechanism in TLS</title>
+    <link href="https://骞.wang/en/2024/06/07/The-GREASE-Mechanism-in-TLS/"/>
+    <id>https://骞.wang/en/2024/06/07/The-GREASE-Mechanism-in-TLS/</id>
+    <published>2024-06-06T18:28:59.000Z</published>
+    <updated>2026-12-13T06:58:26.421Z</updated>
+    
+    
+    <summary type="html">&lt;blockquote&gt;&lt;p&gt;This article is a translation by ChatGPT4o, check &lt;a href=&quot;https://zhuanlan.zhihu.com/p/343562875&quot;&gt;this&lt;/a&gt; out if you read Chinese.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+&lt;p&gt;A few days ago, while reading about JARM, a novel TLS server fingerprinting tool proposed by &lt;a href=&quot;https://engineering.salesforce.com/easily-identify-malicious-servers-on-the-internet-with-jarm-e095edac525a&quot;&gt;Salesforce&lt;/a&gt;, I noticed they used a &lt;code&gt;choose_grease()&lt;/code&gt; function when constructing the TLS ClientHello record, which drove me to look into this GREASE mechanism.&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="tech" scheme="https://骞.wang/en/categories/tech/"/>
+    
+    
+    <category term="tls" scheme="https://骞.wang/en/tags/tls/"/>
+    
+    <category term="security" scheme="https://骞.wang/en/tags/security/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>About Me</title>
+    <link href="https://骞.wang/en/2024/04/02/first-post/"/>
+    <id>https://骞.wang/en/2024/04/02/first-post/</id>
+    <published>2024-04-02T06:08:11.000Z</published>
+    <updated>2026-12-13T06:58:26.421Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;link rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;https://cdn.jsdelivr.net/hint.css/2.4.1/hint.min.css&quot;&gt;&lt;p&gt;My name is Qian Wang(pronounced</summary>
+        
+      
+    
+    
+    
+    
+  </entry>
+  
+</feed>

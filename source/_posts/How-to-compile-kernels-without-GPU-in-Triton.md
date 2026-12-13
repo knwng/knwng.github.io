@@ -8,6 +8,8 @@ tags:
 categories:
   - tech
 date: 2024-12-25 17:50:42
+original_lang: en
+translation_title: "如何在没有 GPU 的情况下编译 Triton 内核"
 ---
 
 Recently, I encountered a situation where I needed to contribute to Triton without access to any GPU.
