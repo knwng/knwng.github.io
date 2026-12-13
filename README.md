@@ -20,3 +20,19 @@ pinned:
 ```
 
 Run `TZ=Asia/Shanghai npm run build` to regenerate `docs/` with the same post URLs as the published site. Commit the source photos or post changes together with the generated files under `docs/` for GitHub Pages.
+
+### Upload originals to Cloudflare R2
+
+With Python 3.11+ and AWS CLI installed, create an R2 token scoped to `knwng-github-io` with Object Read & Write permission. Configure the access key and secret locally with `aws configure --profile r2` and enter `auto` as the region. Set the account endpoint from the R2 dashboard, using just the `https://<ACCOUNT_ID>.r2.cloudflarestorage.com` part.
+
+```sh
+aws configure set endpoint_url 'https://<ACCOUNT_ID>.r2.cloudflarestorage.com' --profile r2
+python3 -m venv .venv
+.venv/bin/python -m pip install 'boto3>=1.36'
+```
+
+```sh
+.venv/bin/python tools/upload_gallery_originals.py 'data_to_be_uploaded/Underwater Macro' --album underwater-macro
+```
+
+This uploads the original bytes under `gallery/underwater-macro/`. The script checks each object's size and MD5 after upload. It skips previously uploaded files that match and reports conflicts for existing keys whose contents differ. Use `--dry-run` to list the destination keys before uploading.
