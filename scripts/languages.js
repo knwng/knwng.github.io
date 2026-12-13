@@ -11,23 +11,23 @@ function originalLanguage(page) {
 
 // The companion file is outside Hexo's rendered sources, so Hexo's cache
 // does not track changes to the translation.
-hexo.extend.filter.register('before_generate', () => {
-  for (const model of ['Post', 'Page']) {
-    for (const page of hexo.model(model).toArray()) {
-      if (page.translation_title && originalLanguage(page) !== hexo.config.language) {
-        page.content = undefined;
-      }
-    }
-  }
+hexo.extend.filter.register('before_generate', async () => {
+  const pages = [...hexo.model('Post').toArray(), ...hexo.model('Page').toArray()];
+  const translations = pages.filter(page => (
+    page.translation_title && originalLanguage(page) !== hexo.config.language
+  ));
+  await Promise.all(translations.map(page => page.update({ $unset: { content: true } })));
 }, 5);
 
 hexo.extend.filter.register('before_post_render', async page => {
   page.lang = originalLanguage(page);
   if (!page.translation_title || page.lang === hexo.config.language) return;
 
-  if (page.content.trim()) {
+  if (page.type !== 'tags' && page.type !== 'categories') {
     const file = join(hexo.source_dir, '_translations', page.source.replace(/^_posts\//, ''));
-    page.content = await readFile(file, 'utf8');
+    // Hexo's word counter reads the Markdown source from _content.
+    page._content = await readFile(file, 'utf8');
+    page.content = page._content;
   }
   page.title = page.translation_title;
   page.lang = hexo.config.language;

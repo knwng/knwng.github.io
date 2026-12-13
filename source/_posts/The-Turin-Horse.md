@@ -13,7 +13,7 @@ creative_commons: false
 
 <!-- more -->
 
-我们找剧本时，先从书里《最晚在都灵》的开头查起，再顺着匈牙利片名 *A torinói ló* 找到作者网站的阅读资料。那里曾同时列出一篇电影短篇和一份剧本。剧本 PDF 首页标着 2004 年，注明以《最晚在都灵》为基础，还取材于同书的《世界在前进》和《走在没有赐福的空间》，以及《以赛亚来了》。匈牙利国家电影学院的资料也指出，电影里来访者的那段长独白源自《以赛亚来了》。[作者官网的剧本 PDF] [匈牙利国家电影学院的影片资料]
+我们找剧本时，先从书里《最晚在都灵》的开头查起，再顺着匈牙利片名 *A torinói ló* 找到作者网站的阅读资料。那里曾同时列出一篇电影短篇和一份剧本。剧本 PDF 首页标着 2004 年，注明以《最晚在都灵》为基础，还取材于同书的《世界在前进》和《走在没有赐福的空间》，以及《以赛亚来了》。匈牙利国家电影学院的资料也指出，电影里来访者的那段长独白源自《以赛亚来了》。[作者官网剧本 PDF 的存档] [匈牙利国家电影学院的影片资料]
 
 下面是按 2004 年匈牙利文剧本整理的中文译稿。中匈文本按段落和对白对齐，从序章一直到第六天。阅读器可以切换对照、仅中文和仅原文，也可以搜索、调整字号和展开注释。
 
@@ -23,4 +23,4 @@ creative_commons: false
 
 [《世界在前进》译后记]: https://www.chinawriter.com.cn/n1/2025/1203/c404092-40616450.html
 [匈牙利国家电影学院的影片资料]: https://nfi.hu/en/core-films-1/films-3/feature-films-1/the-turin-horse.html
-[作者官网的剧本 PDF]: https://www.krasznahorkai.hu/docs/A_torinoi_lo_forgatokonyv.pdf#page=1
+[作者官网剧本 PDF 的存档]: https://web.archive.org/web/20260919021845id_/https://www.krasznahorkai.hu/docs/A_torinoi_lo_forgatokonyv.pdf#page=1

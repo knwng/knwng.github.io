@@ -251,14 +251,14 @@
                 <i class="fa fa-file-word-o"></i>
               </span>
                 <span class="post-meta-item-text">本文字数：</span>
-              <span>618</span>
+              <span>700</span>
             </span>
             <span class="post-meta-item" title="阅读时长">
               <span class="post-meta-item-icon">
                 <i class="fa fa-clock-o"></i>
               </span>
                 <span class="post-meta-item-text">阅读时长 &asymp;</span>
-              <span>2 分钟</span>
+              <span>3 分钟</span>
             </span>
 
         </div>
@@ -272,7 +272,7 @@
       
         <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/hint.css/2.4.1/hint.min.css"><p>最近我遇到一个问题：手头只有一台搭载 M3 的 Mac，却需要参与 Triton 的开发。我试了一阵，发现 Triton 的抽象层设计得很好。如果只做编译器层面的开发，也就是 MLIR 和 LLVM，就算手边没有 GPU，也能编译内核。</p>
 <p>代码里已经有现成的做法，但官方文档没有介绍。希望这篇文章能帮遇到同样情况的人省点时间。</p>
-<span id="more"></span>
+<!-- more -->
 
 <h1 id="编译为-NVIDIA-GPU-目标"><a href="#编译为-NVIDIA-GPU-目标" class="headerlink" title="编译为 NVIDIA GPU 目标"></a>编译为 NVIDIA GPU 目标</h1><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> os</span><br><span class="line"><span class="keyword">import</span> sys</span><br><span class="line"><span class="keyword">import</span> subprocess</span><br><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> triton</span><br><span class="line"><span class="keyword">import</span> triton.language <span class="keyword">as</span> tl</span><br><span class="line"><span class="keyword">from</span> triton.backends.compiler <span class="keyword">import</span> GPUTarget</span><br><span class="line"><span class="keyword">from</span> triton.runtime.jit <span class="keyword">import</span> JITFunction</span><br><span class="line"><span class="keyword">import</span> triton.compiler <span class="keyword">as</span> tc</span><br><span class="line"></span><br><span class="line"><span class="meta">@triton.jit</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">kernel</span>(<span class="params">x_ptr, y_ptr, z_ptr, output_ptr, n_elements, BLOCK_SIZE: tl.constexpr</span>):</span><br><span class="line">    pid = tl.program_id(axis=<span class="number">0</span>)</span><br><span class="line">    block_start = pid * BLOCK_SIZE</span><br><span class="line">    offsets = block_start + tl.arange(<span class="number">0</span>, BLOCK_SIZE)</span><br><span class="line">    mask = offsets &lt; n_elements</span><br><span class="line">    x = tl.load(x_ptr + offsets, mask=mask)</span><br><span class="line">    y = tl.load(y_ptr + offsets, mask=mask)</span><br><span class="line">    z = tl.load(z_ptr + offsets, mask=mask)</span><br><span class="line"></span><br><span class="line">    output = tl.math.fma(x, y, z)</span><br><span class="line">    tl.store(output_ptr + offsets, output, mask=mask)</span><br><span class="line"></span><br><span class="line">src = tc.ASTSource(</span><br><span class="line">    fn=kernel,</span><br><span class="line">    constants=&#123;<span class="string">&quot;BLOCK_SIZE&quot;</span>: <span class="number">1024</span>&#125;,</span><br><span class="line">    signature=<span class="string">&quot;*fp32,*fp32,*fp32,*fp32,i32,constexpr&quot;</span>,</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line">ret = triton.<span class="built_in">compile</span>(src, target=GPUTarget(<span class="string">&quot;cuda&quot;</span>, <span class="number">80</span>, <span class="number">32</span>))</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> ir <span class="keyword">in</span> (<span class="string">&#x27;ttir&#x27;</span>, <span class="string">&#x27;ttgir&#x27;</span>, <span class="string">&#x27;llir&#x27;</span>, <span class="string">&#x27;ptx&#x27;</span>):</span><br><span class="line">    <span class="keyword">if</span> ir <span class="keyword">not</span> <span class="keyword">in</span> ret.asm:</span><br><span class="line">        <span class="keyword">continue</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&#x27;NV IR: <span class="subst">&#123;ir&#125;</span>&#x27;</span>)</span><br><span class="line">    <span class="built_in">print</span>(ret.asm[ir])</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&#x27;\n&#x27;</span>)</span><br></pre></td></tr></table></figure>
 
@@ -462,13 +462,13 @@
       <i class="fa fa-area-chart"></i>
     </span>
       <span class="post-meta-item-text">站点总字数：</span>
-    <span title="站点总字数">5k</span>
+    <span title="站点总字数">6k</span>
     <span class="post-meta-divider">|</span>
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
       <span class="post-meta-item-text">站点阅读时长 &asymp;</span>
-    <span title="站点阅读时长">19 分钟</span>
+    <span title="站点阅读时长">22 分钟</span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
   </div>
