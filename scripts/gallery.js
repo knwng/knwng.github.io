@@ -7,6 +7,7 @@ const { parseDocument, DomUtils } = require('htmlparser2');
 
 const photoDirectory = 'gallery/photos/';
 const thumbnailDirectory = 'gallery/thumbnails/';
+const originalDirectory = 'gallery/originals/';
 const photoExtension = /\.(?:avif|gif|jpe?g|png|webp)$/i;
 
 function imageUrl(source, postUrl, siteUrl) {
@@ -22,6 +23,14 @@ function imageUrl(source, postUrl, siteUrl) {
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
   if (url.host === siteUrl.host) return `${url.pathname}${url.search}${url.hash}`;
   return url.href;
+}
+
+function assetUrl(path) {
+  return hexo.config.root + path.split('/').map(encodeURIComponent).join('/');
+}
+
+function matchesPhoto(photo, path) {
+  return path === photo.galleryPath || path === photo.src || path === photo.original;
 }
 
 hexo.locals.set('galleryPhotos', () => {
@@ -57,19 +66,19 @@ hexo.locals.set('galleryPhotos', () => {
     if (!path.startsWith(photoDirectory) || !photoExtension.test(path)) continue;
 
     const relativePath = path.slice(photoDirectory.length);
-    const encodedPath = relativePath.split('/').map(encodeURIComponent).join('/');
-    const src = hexo.config.root + photoDirectory + encodedPath;
+    const src = assetUrl(path);
+    const originalPath = originalDirectory + relativePath.replace(/\.webp$/i, '.jpg');
+    const original = assetPaths.has(originalPath) ? assetUrl(originalPath) : undefined;
 
-    if (!photos.has(src)) {
-      const alt = basename(path, extname(path)).replace(/[-_]+/g, ' ').trim() || 'Photo';
-      photos.set(src, { src, alt });
-    }
+    const blogPhoto = photos.get(src) || photos.get(original);
+    const alt = blogPhoto?.alt || basename(path, extname(path)).replace(/[-_]+/g, ' ').trim() || 'Photo';
+    const photo = { ...blogPhoto, src, alt, galleryPath: relativePath, original };
 
-    const photo = photos.get(src);
-    photo.galleryPath = relativePath;
-    if (assetPaths.has(thumbnailDirectory + relativePath)) {
-      photo.thumbnail = hexo.config.root + thumbnailDirectory + encodedPath;
-    }
+    const thumbnailPath = thumbnailDirectory + relativePath;
+    if (assetPaths.has(thumbnailPath)) photo.thumbnail = assetUrl(thumbnailPath);
+
+    photos.set(src, photo);
+    if (original) photos.delete(original);
   }
 
   const photoList = Array.from(photos.values());
@@ -80,7 +89,7 @@ hexo.locals.set('galleryPhotos', () => {
 
   const pinnedPhotos = new Set();
   for (const path of pinnedPaths) {
-    const photo = photoList.find(photo => photo.galleryPath === path || photo.src === path);
+    const photo = photoList.find(photo => matchesPhoto(photo, path));
     if (!photo) {
       hexo.log.warn(`Pinned gallery photo not found: ${path}`);
       continue;
@@ -107,7 +116,7 @@ hexo.extend.generator.register('gallery', ({ galleryPhotos, data }) => {
     }
 
     const photos = galleryPhotos.filter(photo => paths.some(path => (
-      photo.src === path || photo.galleryPath === path ||
+      matchesPhoto(photo, path) ||
       (path.endsWith('/') && photo.galleryPath?.startsWith(path))
     )));
     if (photos.length) tags.push({ path: `gallery/tags/${slug}/`, label, photos });
